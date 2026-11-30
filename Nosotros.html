@@ -1,202 +1,160 @@
 <!DOCTYPE html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Nosotros | ElPuntoTech</title>
-		<link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-		<link href="css/styles.css" rel="stylesheet">
-		<script src="js/theme.js"></script>
-	</head>
-	<body class="cuerpo-aplicacion">
-		<header class="encabezado-principal">
-			<nav class="barra-navegacion">
-				<div class="contenedor-pagina contenedor-navegacion">
-					<a class="marca-navegacion" href="Index.html">
-						<img class="logo-marca" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<span class="nombre-marca">ElPuntoTech</span>
-						<span class="etiqueta-version-nav">CONCEPTO POS</span>
-					</a>
-					<ul class="enlaces-navegacion">
-						<li><a href="Index.html">Inicio</a></li>
-						<li><a href="Index.html#catalogo-preview">Catálogo</a></li>
-						<li><a href="Index.html#sistema-pos">Sistema POS</a></li>
-						<li class="item-desplegable active">
-							<button class="boton-desplegable-nav" type="button" aria-expanded="false" aria-haspopup="true">
-								<span>Información</span>
-								<i class="material-icons icono-flecha-nav" aria-hidden="true">expand_more</i>
-							</button>
-							<ul class="menu-desplegable-nav" role="menu">
-								<li class="sub-active">
-									<a aria-current="page" href="Nosotros.html">
-										<i class="material-icons" aria-hidden="true">groups</i>
-										<span>Nosotros (Misión y Visión)</span>
-									</a>
-								</li>
-								<li>
-									<a href="Objetivos.html">
-										<i class="material-icons" aria-hidden="true">track_changes</i>
-										<span>Objetivos del Proyecto</span>
-									</a>
-								</li>
-								<li>
-									<a href="Avances.html">
-										<i class="material-icons" aria-hidden="true">folder_open</i>
-										<span>Avances y Documentación</span>
-									</a>
-								</li>
-								<li>
-									<a href="Identidad-de-Marca.html">
-										<i class="material-icons" aria-hidden="true">palette</i>
-										<span>Identidad de Marca</span>
-									</a>
-								</li>
-								<li>
-									<a href="Accesibilidad.html">
-										<i class="material-icons" aria-hidden="true">accessibility_new</i>
-										<span>Accesibilidad e Inclusión</span>
-									</a>
-								</li>
-							</ul>
-						</li>
-						<li><a href="Contacto.html">Contacto</a></li>
-					</ul>
-					<button aria-label="Cambiar tema" class="boton-tema" id="boton-tema" title="Cambiar tema" type="button">
-						<i class="material-icons" id="icono-tema">light_mode</i>
-					</button>
-				</div>
-			</nav>
-		</header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | ElPuntoTech</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <script src="js/theme.js"></script>
+</head>
+<body>
 
-		<main class="contenido-principal">
-			<section class="seccion-nosotros">
-				<div class="contenedor-pagina">
-					<!-- Subbarra de navegación informativa -->
-					<div class="subbarra-informativa animar-entrada">
-						<span class="ruta-informativa">
-							<i class="material-icons" aria-hidden="true">info</i>
-							<span>Información del Proyecto / <strong>Nosotros</strong></span>
-						</span>
-						<div class="enlaces-subbarra">
-							<a class="pill-subbarra activa" href="Nosotros.html">Nosotros</a>
-							<a class="pill-subbarra" href="Objetivos.html">Objetivos</a>
-							<a class="pill-subbarra" href="Avances.html">Avances</a>
-							<a class="pill-subbarra" href="Identidad-de-Marca.html">Identidad de Marca</a>
-							<a class="pill-subbarra" href="Accesibilidad.html">Accesibilidad</a>
-						</div>
-					</div>
+  <div class="layout-app-pc">
 
-					<!-- Encabezado principal -->
-					<div class="tarjeta-inicio tarjeta-presentacion animar-entrada retraso-1">
-						<div class="contenido-inicio contenido-encabezado-compacto">
-							<span class="etiqueta-inicio">SOBRE EL PROYECTO</span>
-							<h1 class="titulo-inicio">¿Quiénes somos?</h1>
-							<p class="resumen-inicio">
-								Innovación tecnológica aplicada a la gestión comercial de productos electrónicos
-							</p>
-							<p class="descripcion-inicio">
-								<strong>ElPuntoTech</strong> es una propuesta de sistema POS creada en el marco de la asignatura
-								<em>Proyecto Integrador</em> para ayudar a las empresas de productos electrónicos a organizar sus
-								operaciones diarias, optimizar sus recursos y tomar mejores decisiones basadas en información real.
-							</p>
-						</div>
-					</div>
+    <aside class="barra-lateral" aria-label="Navegación lateral principal">
+      <a class="cabecera-sidebar" href="Index.html#bienvenida">
+        <img class="logo-sidebar" src="img/logo-elpuntotech.svg" alt="Isotipo ElPuntoTech">
+        <div class="info-marca-sidebar">
+          <span class="titulo-marca-sidebar">ElPuntoTech</span>
+          <span class="subtitulo-marca-sidebar">PLATAFORMA POS · PC</span>
+        </div>
+      </a>
 
-					<!-- Misión y Visión -->
-					<div class="tarjetas-identidad animar-entrada retraso-2">
-						<article class="tarjeta-inicio tarjeta-identidad tarjeta-interactiva">
-							<div class="contenido-identidad">
-								<span class="icono-identidad material-icons" aria-hidden="true">flag</span>
-								<span class="etiqueta-inicio">NUESTRA MISIÓN</span>
-								<h2 class="titulo-identidad">Misión</h2>
-								<p class="descripcion-inicio">
-									Desarrollar una plataforma POS clara, confiable y accesible que
-									simplifique la gestión de inventarios, ventas, clientes y usuarios
-									para las empresas de productos electrónicos.
-								</p>
-							</div>
-						</article>
+      <nav class="nav-lateral">
+        
+        <span class="grupo-etiqueta-sidebar">Sistema POS</span>
+        <a class="item-nav-lateral" href="Index.html#bienvenida">
+          <i class="material-icons" aria-hidden="true">home</i>
+          <span>Inicio / Bienvenida</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#facturacion">
+          <i class="material-icons" aria-hidden="true">point_of_sale</i>
+          <span>Facturación</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#catalogo">
+          <i class="material-icons" aria-hidden="true">inventory_2</i>
+          <span>Inventario y Catálogo</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#directorio">
+          <i class="material-icons" aria-hidden="true">groups</i>
+          <span>Clientes y Proveedores</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#opciones">
+          <i class="material-icons" aria-hidden="true">settings</i>
+          <span>Opciones y Configuración</span>
+        </a>
+        
 
-						<article class="tarjeta-inicio tarjeta-identidad tarjeta-interactiva">
-							<div class="contenido-identidad">
-								<span class="icono-identidad material-icons" aria-hidden="true">visibility</span>
-								<span class="etiqueta-inicio">NUESTRA VISIÓN</span>
-								<h2 class="titulo-identidad">Visión</h2>
-								<p class="descripcion-inicio">
-									Consolidarnos como una solución tecnológica que impulse la
-									transformación digital de los comercios de electrónica, ofreciendo
-									información oportuna para mejorar su crecimiento y competitividad.
-								</p>
-							</div>
-						</article>
-					</div>
+        <div class="bloque-desplegable-lateral abierto" id="bloque-info-lateral">
+          <button type="button" class="boton-acordeon-lateral" id="btn-acordeon-info" aria-expanded="true">
+            <span class="lado-izq-acordeon">
+              <i class="material-icons" aria-hidden="true">info</i>
+              <span>Información</span>
+            </span>
+            <i class="material-icons flecha-acordeon-lateral" aria-hidden="true">expand_more</i>
+          </button>
+          <div class="submenu-lateral">
+            <a class="enlace-sub-lateral activo" href="Nosotros.html"><i class="material-icons" aria-hidden="true">groups</i><span>Nosotros (Misión y Visión)</span></a>
+<a class="enlace-sub-lateral" href="Objetivos.html"><i class="material-icons" aria-hidden="true">track_changes</i><span>Objetivos del Proyecto</span></a>
+<a class="enlace-sub-lateral" href="Avances.html"><i class="material-icons" aria-hidden="true">folder_open</i><span>Avances y Documentación</span></a>
+<a class="enlace-sub-lateral" href="Identidad-de-Marca.html"><i class="material-icons" aria-hidden="true">palette</i><span>Identidad de Marca</span></a>
+<a class="enlace-sub-lateral" href="Accesibilidad.html"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad e Inclusión</span></a>
+<a class="enlace-sub-lateral" href="Contacto.html"><i class="material-icons" aria-hidden="true">mail_outline</i><span>Contacto</span></a>
+          </div>
+        </div>
+      </nav>
 
-					<!-- Pilares de trabajo -->
-					<div class="cuadricula-pilares revelar-scroll">
-						<article class="tarjeta-inicio tarjeta-interactiva">
-							<div class="contenido-pilar">
-								<span class="icono-identidad material-icons" aria-hidden="true">verified_user</span>
-								<span class="etiqueta-inicio">PILAR 01</span>
-								<h3 class="titulo-pilar">Precisión Operativa</h3>
-								<p class="descripcion-inicio">
-									Cada movimiento de inventario y facturación está pensado para reducir errores humanos y mantener el control exacto del negocio.
-								</p>
-							</div>
-						</article>
+      
+        <div class="pie-sidebar">
+          <a class="boton-salir-sidebar" href="Index.html#bienvenida" style="text-decoration:none;">
+            <i class="material-icons" aria-hidden="true">arrow_back</i>
+            <span>Volver al Sistema POS</span>
+          </a>
+        </div>
+        
+    </aside>
 
-						<article class="tarjeta-inicio tarjeta-interactiva">
-							<div class="contenido-pilar">
-								<span class="icono-identidad material-icons" aria-hidden="true">touch_app</span>
-								<span class="etiqueta-inicio">PILAR 02</span>
-								<h3 class="titulo-pilar">Simplicidad de Uso</h3>
-								<p class="descripcion-inicio">
-									Interfaces limpias y ordenadas que permiten a cajeros, administradores y gerentes operar el sistema con rapidez.
-								</p>
-							</div>
-						</article>
+    <div class="area-derecha-app">
+      <header class="topbar-pc">
+        <div class="ruta-topbar">
+          <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
+          <span>ElPuntoTech / <strong id="ruta-actual-topbar">Información / Nosotros (Misión y Visión)</strong></span>
+        </div>
+        <div class="controles-topbar">
+          <div class="chip-usuario-topbar">
+            <i class="material-icons" aria-hidden="true">account_circle</i>
+            <span id="topbar-usuario-nombre">Invitado Demo</span>
+            <span class="rol-badge-topbar" id="topbar-usuario-rol">PC</span>
+          </div>
+          <button type="button" class="boton-tema" id="boton-tema" title="Cambiar tema" aria-label="Cambiar tema">
+            <i class="material-icons" aria-hidden="true">light_mode</i>
+          </button>
+        </div>
+      </header>
+    
+      <main class="contenido-workspace animar-vista">
+        <div class="tarjeta-seccion">
+          <span class="etiqueta-seccion">SOBRE EL PROYECTO</span>
+          <h1 class="titulo-seccion">¿Quiénes somos?</h1>
+          <p class="subtitulo-seccion">Innovación tecnológica aplicada a la gestión comercial de productos electrónicos</p>
+          <p class="texto-seccion">
+            <strong>ElPuntoTech</strong> es una propuesta de sistema POS creada en el marco de la asignatura <em>Proyecto Integrador</em> en la Universidad del Valle – Sede Tuluá, diseñada para ayudar a las empresas de productos electrónicos a organizar sus operaciones diarias, optimizar sus recursos y tomar mejores decisiones basadas en información real.
+          </p>
+        </div>
 
-						<article class="tarjeta-inicio tarjeta-interactiva">
-							<div class="contenido-pilar">
-								<span class="icono-identidad material-icons" aria-hidden="true">diversity_3</span>
-								<span class="etiqueta-inicio">PILAR 03</span>
-								<h3 class="titulo-pilar">Diseño Inclusivo</h3>
-								<p class="descripcion-inicio">
-									Compromiso con la accesibilidad visual y auditiva para que cualquier usuario pueda interactuar sin barreras.
-								</p>
-							</div>
-						</article>
-					</div>
-				</div>
-			</section>
-		</main>
+        <div class="grid-dos-columnas">
+          <article class="tarjeta-seccion" style="margin-bottom:0;">
+            <span class="etiqueta-seccion">NUESTRA MISIÓN</span>
+            <h2 style="margin:0 0 0.75rem;font-size:1.5rem;">Misión</h2>
+            <p class="texto-seccion">
+              Desarrollar una plataforma POS clara, confiable y accesible que simplifique la gestión de inventarios, ventas, clientes y usuarios para las empresas de productos electrónicos.
+            </p>
+          </article>
 
-		<footer class="pie-pagina">
-			<div class="contenedor-pagina">
-				<div class="distribucion-pie">
-					<div class="marca-pie">
-						<img class="logo-pie" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<div><span class="titulo-pie">ElPuntoTech</span></div>
-					</div>
-					<div class="datos-grupo">
-						<span class="encabezado-pie">Datos del grupo</span>
-						<p class="texto-pie">Asignatura: Proyecto Integrador</p>
-						<span class="etiqueta-integrantes">Equipo responsable</span>
-						<ul class="lista-integrantes">
-							<li>Brayan Urquijo</li>
-							<li>Nicolle Puin</li>
-							<li>Santiago Torres</li>
-							<li>Karen Vanessa</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</footer>
+          <article class="tarjeta-seccion" style="margin-bottom:0;">
+            <span class="etiqueta-seccion">NUESTRA VISIÓN</span>
+            <h2 style="margin:0 0 0.75rem;font-size:1.5rem;">Visión</h2>
+            <p class="texto-seccion">
+              Consolidarnos como una solución tecnológica que impulse la transformación digital de los comercios de electrónica, ofreciendo información oportuna para mejorar su crecimiento y competitividad.
+            </p>
+          </article>
+        </div>
 
-		<script src="js/app.js"></script>
-		<script src="js/ui-enhancements.js"></script>
-	</body>
+        <div class="grid-tres-columnas">
+          <article class="tarjeta-seccion" style="margin-bottom:0;">
+            <span class="etiqueta-seccion">PILAR 01</span>
+            <h3 style="margin:0 0 0.5rem;">Precisión Operativa</h3>
+            <p class="texto-seccion">Cada movimiento de inventario y facturación reduce errores humanos y mantiene el control exacto del negocio.</p>
+          </article>
+          <article class="tarjeta-seccion" style="margin-bottom:0;">
+            <span class="etiqueta-seccion">PILAR 02</span>
+            <h3 style="margin:0 0 0.5rem;">Simplicidad de Uso</h3>
+            <p class="texto-seccion">Interfaces limpias y ordenadas que permiten a cajeros, administradores y gerentes operar con rapidez.</p>
+          </article>
+          <article class="tarjeta-seccion" style="margin-bottom:0;">
+            <span class="etiqueta-seccion">PILAR 03</span>
+            <h3 style="margin:0 0 0.5rem;">Diseño Inclusivo</h3>
+            <p class="texto-seccion">Compromiso con la accesibilidad visual y auditiva para que cualquier usuario pueda interactuar sin barreras.</p>
+          </article>
+        </div>
+      </main>
+
+      <footer class="pie-workspace">
+        <div>
+          <strong>ElPuntoTech</strong> · Proyecto Integrador · Universidad del Valle – Sede Tuluá
+        </div>
+        <div>
+          Equipo: Brayan Urquijo · Nicolle Puin · Santiago Torres · Karen Vanessa
+        </div>
+      </footer>
+    </div>
+
+  </div>
+  <script src="js/app.js"></script>
+</body>
 </html>
