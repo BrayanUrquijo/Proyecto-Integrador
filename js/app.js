@@ -78,29 +78,29 @@
     });
 
     // 4. Visor PDF en Avances.html
-    document.querySelectorAll('.boton-visor').forEach(function (boton) {
-      boton.addEventListener('click', function () {
-        const visor = document.getElementById(boton.getAttribute('aria-controls'));
-        if (!visor) return;
-        const iframe = visor.querySelector('.visor-pdf-frame');
-        const estabaAbierto = boton.getAttribute('aria-expanded') === 'true';
+document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
+  boton.addEventListener('click', function () {
+    const visor = document.getElementById(boton.getAttribute('aria-controls'));
+    if (!visor) return;
+    const iframe = visor.querySelector('.visor-pdf-frame');
+    const estabaAbierto = boton.getAttribute('aria-expanded') === 'true';
 
-        if (!estabaAbierto && iframe && !iframe.getAttribute('src')) {
-          iframe.setAttribute('src', iframe.dataset.src);
-        }
+    if (!estabaAbierto && iframe && !iframe.getAttribute('src')) {
+      iframe.setAttribute('src', iframe.dataset.src);
+    }
 
-        visor.hidden = estabaAbierto;
-        boton.setAttribute('aria-expanded', String(!estabaAbierto));
-        const icono = boton.querySelector('i.material-icons');
-        const texto = boton.querySelector('.texto-boton');
-        if (icono) icono.textContent = estabaAbierto ? 'visibility' : 'visibility_off';
-        if (texto) texto.textContent = estabaAbierto ? 'Mostrar documento' : 'Ocultar documento';
-        mostrarNotificacion(
-          (estabaAbierto ? 'Ocultando ' : 'Mostrando ') + (boton.dataset.documento || 'documento'),
-          'description'
-        );
-      });
-    });
+    visor.hidden = estabaAbierto;
+    boton.setAttribute('aria-expanded', String(!estabaAbierto));
+    const icono = boton.querySelector('i.material-icons');
+    const texto = boton.querySelector('.texto-boton');
+    if (icono) icono.textContent = estabaAbierto ? 'visibility' : 'visibility_off';
+    if (texto) texto.textContent = estabaAbierto ? 'Mostrar documento' : 'Ocultar documento';
+    mostrarNotificacion(
+      (estabaAbierto ? 'Ocultando ' : 'Mostrando ') + (boton.dataset.documento || 'documento'),
+      'description'
+    );
+  });
+});
 
     // 5. Formulario de Contacto (Contacto.html)
     const formContacto = document.getElementById('formulario-contacto');
