@@ -52,6 +52,62 @@
   document.addEventListener('DOMContentLoaded', function () {
     iniciarTema();
 
+    // 1.1 Menú lateral colapsable ubicado entre el logo e Inicio (en index.html y páginas secundarias)
+    function iniciarMenuColapsable() {
+      const sidebar = document.querySelector('.barra-lateral');
+      if (!sidebar) return;
+
+      // Tooltips automáticos en los ítems cuando el menú está colapsado
+      sidebar
+        .querySelectorAll('.item-nav-lateral, .boton-acordeon-lateral, .enlace-sub-lateral, .boton-salir-sidebar')
+        .forEach(function (el) {
+          const texto = el.querySelector('span');
+          if (texto && !el.getAttribute('title')) {
+            el.setAttribute('title', texto.textContent.trim());
+          }
+        });
+
+      let btnToggle = document.getElementById('btn-toggle-sidebar');
+      if (!btnToggle) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'contenedor-toggle-sidebar';
+        btnToggle = document.createElement('button');
+        btnToggle.type = 'button';
+        btnToggle.className = 'boton-colapsar-menu';
+        btnToggle.id = 'btn-toggle-sidebar';
+        btnToggle.innerHTML = '<i class="material-icons" aria-hidden="true">menu_open</i>';
+        wrapper.appendChild(btnToggle);
+
+        const cabecera = sidebar.querySelector('.cabecera-sidebar');
+        if (cabecera && cabecera.nextSibling) {
+          sidebar.insertBefore(wrapper, cabecera.nextSibling);
+        } else {
+          sidebar.insertBefore(wrapper, sidebar.firstChild);
+        }
+      }
+
+      function sincronizarEstadoSidebar(colapsado) {
+        document.documentElement.classList.toggle('sidebar-colapsado', colapsado);
+        const icono = btnToggle.querySelector('i.material-icons');
+        if (icono) icono.textContent = colapsado ? 'menu' : 'menu_open';
+        const titulo = colapsado ? 'Expandir menú lateral' : 'Colapsar menú lateral';
+        btnToggle.title = titulo;
+        btnToggle.setAttribute('aria-label', titulo);
+        btnToggle.setAttribute('aria-expanded', String(!colapsado));
+      }
+
+      sincronizarEstadoSidebar(document.documentElement.classList.contains('sidebar-colapsado'));
+
+      btnToggle.addEventListener('click', function () {
+        const nuevoEstado = !document.documentElement.classList.contains('sidebar-colapsado');
+        sincronizarEstadoSidebar(nuevoEstado);
+        try {
+          localStorage.setItem('elpuntotech_sidebar_colapsado', nuevoEstado ? '1' : '0');
+        } catch (e) {}
+      });
+    }
+    iniciarMenuColapsable();
+
     // 2. Desplegable "Información" en el Sidebar Lateral (NO en el header)
     const acordeonInfo = document.getElementById('bloque-info-lateral');
     const btnAcordeonInfo = document.getElementById('btn-acordeon-info');
@@ -263,10 +319,32 @@
 
     let productos = PRODUCTOS_INICIALES.slice();
     let carritoFactura = [];
-    let descuentoPorcentaje = 0;
+    let descuentoTipo = 'porcentaje'; // 'porcentaje' | 'fijo'
+    let descuentoValor = 0;
+    let descuentoMotivo = '';
     let consecutivoFactura = 101;
     let ventasHoyTotal = 0;
     let facturasHoyCount = 0;
+
+    function calcularDescuentoFactura(subtotal, tipo, valor) {
+      const val = Math.max(0, Number(valor) || 0);
+      if (tipo === 'fijo') {
+        const monto = Math.min(subtotal, val);
+        const pctAprox = subtotal > 0 ? Math.round((monto / subtotal) * 100) : 0;
+        return {
+          monto: monto,
+          etiqueta: subtotal > 0 ? pctAprox + '% aprox.' : 'Monto fijo',
+          total: Math.max(0, subtotal - monto)
+        };
+      }
+      const pct = Math.min(100, val);
+      const monto = subtotal * (pct / 100);
+      return {
+        monto: monto,
+        etiqueta: pct + '%',
+        total: Math.max(0, subtotal - monto)
+      };
+    }
 
     let directorio = [
       {
@@ -609,12 +687,33 @@
       const subtotal = carritoFactura.reduce(function (acc, item) {
         return acc + item.precio * item.cantidad;
       }, 0);
-      const descuentoValor = subtotal * (descuentoPorcentaje / 100);
-      const total = subtotal - descuentoValor;
+      const resDesc = calcularDescuentoFactura(subtotal, descuentoTipo, descuentoValor);
 
       if (subEl) subEl.textContent = formatoCOP(subtotal);
-      if (descEl) descEl.textContent = '- ' + formatoCOP(descuentoValor) + ' (' + descuentoPorcentaje + '%)';
-      if (totalEl) totalEl.textContent = formatoCOP(total);
+      if (descEl) descEl.textContent = '- ' + formatoCOP(resDesc.monto) + ' (' + resDesc.etiqueta + ')';
+      if (totalEl) totalEl.textContent = formatoCOP(resDesc.total);
+
+      const filaMotivo = document.getElementById('fila-motivo-descuento');
+      const textoMotivo = document.getElementById('factura-descuento-motivo');
+      const btnDesc = document.getElementById('btn-aplicar-descuento');
+
+      if (filaMotivo && textoMotivo) {
+        if (descuentoValor > 0 && descuentoMotivo) {
+          filaMotivo.classList.remove('oculto');
+          textoMotivo.textContent = descuentoMotivo;
+        } else {
+          filaMotivo.classList.add('oculto');
+          textoMotivo.textContent = '—';
+        }
+      }
+
+      if (btnDesc) {
+        btnDesc.classList.toggle('btn-descuento-activo', descuentoValor > 0);
+        const spanBtn = btnDesc.querySelector('span');
+        if (spanBtn) {
+          spanBtn.textContent = descuentoValor > 0 ? 'Descuento (' + resDesc.etiqueta + ')' : 'Descuento';
+        }
+      }
     }
 
     const inputBuscarPos = document.getElementById('buscador-productos-pos');
@@ -624,12 +723,236 @@
       });
     }
 
+    // --- OVERLAY DE DESCUENTO CON MONTO Y MOTIVO ---
     const btnDescuento = document.getElementById('btn-aplicar-descuento');
+    const modalDescuento = document.getElementById('modal-descuento-overlay');
+    const formDescuento = document.getElementById('form-descuento-pos');
+    const inputValorDesc = document.getElementById('input-valor-descuento');
+    const selectMotivoDesc = document.getElementById('select-motivo-descuento');
+    const inputDetalleDesc = document.getElementById('input-motivo-detalle');
+    const alertaDescError = document.getElementById('alerta-descuento-error');
+    const btnQuitarDesc = document.getElementById('btn-quitar-descuento');
+    const btnCerrarModalDesc = document.getElementById('btn-cerrar-modal-descuento');
+    const btnCancelarDesc = document.getElementById('btn-cancelar-descuento');
+
+    let tipoDescuentoDraft = 'porcentaje';
+
+    function obtenerSubtotalActual() {
+      return carritoFactura.reduce(function (acc, item) {
+        return acc + item.precio * item.cantidad;
+      }, 0);
+    }
+
+    function actualizarTabsTipoDescuento(tipo) {
+      tipoDescuentoDraft = tipo;
+      const tabPct = document.getElementById('tab-desc-porcentaje');
+      const tabFijo = document.getElementById('tab-desc-fijo');
+      const bloquePresets = document.getElementById('bloque-presets-porcentaje');
+      const labelValor = document.getElementById('label-valor-descuento');
+
+      if (tabPct) {
+        tabPct.className = tipo === 'porcentaje' ? 'btn-pos-primario btn-pos-sm' : 'btn-pos-secundario btn-pos-sm';
+      }
+      if (tabFijo) {
+        tabFijo.className = tipo === 'fijo' ? 'btn-pos-primario btn-pos-sm' : 'btn-pos-secundario btn-pos-sm';
+      }
+      if (bloquePresets) {
+        bloquePresets.style.display = tipo === 'porcentaje' ? 'flex' : 'none';
+      }
+      if (labelValor) {
+        labelValor.textContent = tipo === 'porcentaje' ? 'Cuánto descuento (%) *' : 'Cuánto descuento ($ COP) *';
+      }
+      if (inputValorDesc) {
+        inputValorDesc.max = tipo === 'porcentaje' ? '100' : '';
+        inputValorDesc.step = tipo === 'porcentaje' ? '1' : '500';
+        inputValorDesc.placeholder = tipo === 'porcentaje' ? 'Ej. 10' : 'Ej. 15000';
+      }
+    }
+
+    function actualizarPreviewDescuento() {
+      const subtotal = obtenerSubtotalActual();
+      const val = Number(inputValorDesc ? inputValorDesc.value : 0) || 0;
+      const res = calcularDescuentoFactura(subtotal, tipoDescuentoDraft, val);
+
+      const prevSub = document.getElementById('preview-desc-subtotal');
+      const prevMonto = document.getElementById('preview-desc-monto');
+      const prevTotal = document.getElementById('preview-desc-total');
+
+      if (prevSub) prevSub.textContent = formatoCOP(subtotal);
+      if (prevMonto) prevMonto.textContent = '- ' + formatoCOP(res.monto) + ' (' + res.etiqueta + ')';
+      if (prevTotal) prevTotal.textContent = formatoCOP(res.total);
+
+      document.querySelectorAll('[data-preset-pct]').forEach(function (chip) {
+        const esActivo = tipoDescuentoDraft === 'porcentaje' && Number(chip.dataset.presetPct) === val;
+        chip.className = esActivo
+          ? 'btn-pos-primario btn-pos-sm chip-pct-btn'
+          : 'btn-pos-secundario btn-pos-sm chip-pct-btn';
+      });
+    }
+
+    function abrirModalDescuento() {
+      if (!modalDescuento) return;
+      if (alertaDescError) alertaDescError.classList.remove('visible');
+
+      const subNum = document.getElementById('subtitulo-modal-descuento');
+      if (subNum) {
+        subNum.textContent = 'Comprobante FAC-2026-' + String(consecutivoFactura).padStart(4, '0');
+      }
+
+      actualizarTabsTipoDescuento(descuentoTipo);
+      if (inputValorDesc) {
+        inputValorDesc.value = descuentoValor > 0 ? String(descuentoValor) : '';
+      }
+
+      if (selectMotivoDesc && inputDetalleDesc) {
+        if (!descuentoMotivo) {
+          selectMotivoDesc.value = '';
+          inputDetalleDesc.value = '';
+        } else {
+          const partes = descuentoMotivo.split(' — ');
+          const opcionExiste = Array.from(selectMotivoDesc.options).some(function (opt) {
+            return opt.value === partes[0];
+          });
+          if (opcionExiste) {
+            selectMotivoDesc.value = partes[0];
+            inputDetalleDesc.value = partes.slice(1).join(' — ');
+          } else {
+            selectMotivoDesc.value = 'Otro';
+            inputDetalleDesc.value = descuentoMotivo;
+          }
+        }
+      }
+
+      if (btnQuitarDesc) {
+        btnQuitarDesc.style.visibility = descuentoValor > 0 ? 'visible' : 'hidden';
+      }
+
+      actualizarPreviewDescuento();
+      modalDescuento.classList.remove('oculto');
+      if (inputValorDesc) inputValorDesc.focus();
+    }
+
+    function cerrarModalDescuento() {
+      if (modalDescuento) modalDescuento.classList.add('oculto');
+    }
+
     if (btnDescuento) {
-      btnDescuento.addEventListener('click', function () {
-        descuentoPorcentaje = descuentoPorcentaje === 0 ? 10 : descuentoPorcentaje === 10 ? 15 : 0;
+      btnDescuento.addEventListener('click', abrirModalDescuento);
+    }
+    if (btnCerrarModalDesc) {
+      btnCerrarModalDesc.addEventListener('click', cerrarModalDescuento);
+    }
+    if (btnCancelarDesc) {
+      btnCancelarDesc.addEventListener('click', cerrarModalDescuento);
+    }
+    if (modalDescuento) {
+      modalDescuento.addEventListener('click', function (e) {
+        if (e.target === modalDescuento) cerrarModalDescuento();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalDescuento && !modalDescuento.classList.contains('oculto')) {
+        cerrarModalDescuento();
+      }
+    });
+
+    document.querySelectorAll('[data-tipo-desc]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        actualizarTabsTipoDescuento(btn.dataset.tipoDesc);
+        actualizarPreviewDescuento();
+      });
+    });
+
+    document.querySelectorAll('[data-preset-pct]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        actualizarTabsTipoDescuento('porcentaje');
+        if (inputValorDesc) inputValorDesc.value = chip.dataset.presetPct;
+        actualizarPreviewDescuento();
+      });
+    });
+
+    if (inputValorDesc) {
+      inputValorDesc.addEventListener('input', actualizarPreviewDescuento);
+    }
+
+    if (selectMotivoDesc) {
+      selectMotivoDesc.addEventListener('change', function () {
+        const lblDet = document.getElementById('label-motivo-detalle');
+        if (lblDet) {
+          lblDet.textContent =
+            selectMotivoDesc.value === 'Otro'
+              ? 'Especifica el motivo del descuento *'
+              : 'Detalle u observación (opcional)';
+        }
+      });
+    }
+
+    if (btnQuitarDesc) {
+      btnQuitarDesc.addEventListener('click', function () {
+        descuentoTipo = 'porcentaje';
+        descuentoValor = 0;
+        descuentoMotivo = '';
         renderizarTicketFactura();
-        mostrarNotificacion('Descuento aplicado: ' + descuentoPorcentaje + '%', 'percent');
+        cerrarModalDescuento();
+        mostrarNotificacion('Descuento eliminado de la factura', 'remove_circle_outline');
+      });
+    }
+
+    if (formDescuento) {
+      formDescuento.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const valor = Number(inputValorDesc ? inputValorDesc.value : 0);
+        const subtotal = obtenerSubtotalActual();
+        const motivoBase = selectMotivoDesc ? selectMotivoDesc.value.trim() : '';
+        const detalle = inputDetalleDesc ? inputDetalleDesc.value.trim() : '';
+
+        function mostrarErrorModal(msg) {
+          if (alertaDescError) {
+            alertaDescError.textContent = msg;
+            alertaDescError.classList.add('visible');
+          }
+        }
+
+        if (isNaN(valor) || valor <= 0) {
+          mostrarErrorModal('Ingresa un descuento mayor a 0 (o pulsa "Quitar" para dejarlo en $ 0).');
+          return;
+        }
+        if (tipoDescuentoDraft === 'porcentaje' && valor > 100) {
+          mostrarErrorModal('El porcentaje de descuento no puede superar el 100%.');
+          return;
+        }
+        if (tipoDescuentoDraft === 'fijo' && subtotal > 0 && valor > subtotal) {
+          mostrarErrorModal('El descuento fijo no puede superar el subtotal (' + formatoCOP(subtotal) + ').');
+          return;
+        }
+        if (!motivoBase) {
+          mostrarErrorModal('Selecciona el motivo por el cual se aplica este descuento.');
+          return;
+        }
+        if (motivoBase === 'Otro' && detalle.length < 3) {
+          mostrarErrorModal('Describe el motivo del descuento en el campo de detalle.');
+          return;
+        }
+
+        if (alertaDescError) alertaDescError.classList.remove('visible');
+
+        descuentoTipo = tipoDescuentoDraft;
+        descuentoValor = valor;
+        descuentoMotivo =
+          motivoBase === 'Otro'
+            ? detalle
+            : detalle
+            ? motivoBase + ' — ' + detalle
+            : motivoBase;
+
+        renderizarTicketFactura();
+        cerrarModalDescuento();
+
+        const resumen = calcularDescuentoFactura(subtotal, descuentoTipo, descuentoValor);
+        mostrarNotificacion(
+          'Descuento aplicado (' + resumen.etiqueta + ') · ' + descuentoMotivo,
+          'percent'
+        );
       });
     }
 
@@ -654,7 +977,7 @@
         const subtotal = carritoFactura.reduce(function (acc, i) {
           return acc + i.precio * i.cantidad;
         }, 0);
-        const total = subtotal * (1 - descuentoPorcentaje / 100);
+        const total = calcularDescuentoFactura(subtotal, descuentoTipo, descuentoValor).total;
 
         carritoFactura.forEach(function (item) {
           const p = productos.find(function (prod) {
@@ -667,7 +990,9 @@
         facturasHoyCount += 1;
         consecutivoFactura += 1;
         carritoFactura = [];
-        descuentoPorcentaje = 0;
+        descuentoTipo = 'porcentaje';
+        descuentoValor = 0;
+        descuentoMotivo = '';
 
         const mVentas = document.getElementById('metrica-ventas-hoy');
         const mFacturas = document.getElementById('metrica-facturas-hoy');
