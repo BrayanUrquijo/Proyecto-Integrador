@@ -152,6 +152,13 @@
         </div>
       </a>
 
+      <!-- Botón Collapse entre el logo de la empresa e Inicio -->
+      <div class="contenedor-toggle-sidebar">
+        <button type="button" class="boton-colapsar-menu" id="btn-toggle-sidebar" title="Colapsar menú lateral" aria-label="Colapsar menú lateral" aria-expanded="true">
+          <i class="material-icons" aria-hidden="true">menu_open</i>
+        </button>
+      </div>
+
       <nav class="nav-lateral">
         <span class="grupo-etiqueta-sidebar">Sistema POS</span>
         <button type="button" class="item-nav-lateral activo" data-nav-vista="bienvenida">
@@ -204,14 +211,9 @@
 
     <div class="area-derecha-app">
       <header class="topbar-pc">
-        <div class="topbar-izq">
-          <button type="button" class="boton-colapsar-menu" id="btn-toggle-sidebar" title="Colapsar menú lateral" aria-label="Colapsar menú lateral" aria-expanded="true">
-            <i class="material-icons" aria-hidden="true">menu_open</i>
-          </button>
-          <div class="ruta-topbar">
-            <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
-            <span>ElPuntoTech / <strong id="ruta-actual-topbar">Inicio / Bienvenida del Sistema</strong></span>
-          </div>
+        <div class="ruta-topbar">
+          <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
+          <span>ElPuntoTech / <strong id="ruta-actual-topbar">Inicio / Bienvenida del Sistema</strong></span>
         </div>
         <div class="controles-topbar">
           <div class="chip-usuario-topbar">
@@ -757,7 +759,7 @@
               <span style="font-size:0.78rem;color:var(--text-secondary);" id="subtitulo-modal-descuento">Comprobante FAC-2026-0101</span>
             </div>
           </div>
-          <button type="button" class="boton-tema" id="btn-cerrar-modal-descuento" title="Cerrar ventana" aria-label="Cerrar ventana" style="width:34px;height:34px;">
+          <button type="button" class="boton-cerrar-modal" id="btn-cerrar-modal-descuento" title="Cerrar ventana" aria-label="Cerrar ventana">
             <i class="material-icons" style="font-size:1.15rem;" aria-hidden="true">close</i>
           </button>
         </div>

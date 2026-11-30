@@ -52,11 +52,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     iniciarTema();
 
-    // 1.1 Menú lateral colapsable (funciona en index.html y páginas secundarias)
+    // 1.1 Menú lateral colapsable ubicado entre el logo e Inicio (en index.html y páginas secundarias)
     function iniciarMenuColapsable() {
       const sidebar = document.querySelector('.barra-lateral');
-      const topbar = document.querySelector('.topbar-pc');
-      if (!sidebar || !topbar) return;
+      if (!sidebar) return;
 
       // Tooltips automáticos en los ítems cuando el menú está colapsado
       sidebar
@@ -70,12 +69,21 @@
 
       let btnToggle = document.getElementById('btn-toggle-sidebar');
       if (!btnToggle) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'contenedor-toggle-sidebar';
         btnToggle = document.createElement('button');
         btnToggle.type = 'button';
         btnToggle.className = 'boton-colapsar-menu';
         btnToggle.id = 'btn-toggle-sidebar';
         btnToggle.innerHTML = '<i class="material-icons" aria-hidden="true">menu_open</i>';
-        topbar.insertBefore(btnToggle, topbar.firstChild);
+        wrapper.appendChild(btnToggle);
+
+        const cabecera = sidebar.querySelector('.cabecera-sidebar');
+        if (cabecera && cabecera.nextSibling) {
+          sidebar.insertBefore(wrapper, cabecera.nextSibling);
+        } else {
+          sidebar.insertBefore(wrapper, sidebar.firstChild);
+        }
       }
 
       function sincronizarEstadoSidebar(colapsado) {
