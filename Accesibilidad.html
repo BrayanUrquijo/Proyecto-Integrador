@@ -1,248 +1,165 @@
 <!DOCTYPE html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Accesibilidad | ElPuntoTech</title>
-		<link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-		<link href="css/styles.css" rel="stylesheet">
-		<script src="js/theme.js"></script>
-	</head>
-	<body class="cuerpo-aplicacion">
-		<header class="encabezado-principal">
-			<nav class="barra-navegacion">
-				<div class="contenedor-pagina contenedor-navegacion">
-					<a class="marca-navegacion" href="Index.html">
-						<img class="logo-marca" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<span class="nombre-marca">ElPuntoTech</span>
-						<span class="etiqueta-version-nav">CONCEPTO POS</span>
-					</a>
-					<ul class="enlaces-navegacion">
-						<li><a href="Index.html">Inicio</a></li>
-						<li><a href="Index.html#catalogo-preview">Catálogo</a></li>
-						<li><a href="Index.html#sistema-pos">Sistema POS</a></li>
-						<li class="item-desplegable active">
-							<button class="boton-desplegable-nav" type="button" aria-expanded="false" aria-haspopup="true">
-								<span>Información</span>
-								<i class="material-icons icono-flecha-nav" aria-hidden="true">expand_more</i>
-							</button>
-							<ul class="menu-desplegable-nav" role="menu">
-								<li>
-									<a href="Nosotros.html">
-										<i class="material-icons" aria-hidden="true">groups</i>
-										<span>Nosotros (Misión y Visión)</span>
-									</a>
-								</li>
-								<li>
-									<a href="Objetivos.html">
-										<i class="material-icons" aria-hidden="true">track_changes</i>
-										<span>Objetivos del Proyecto</span>
-									</a>
-								</li>
-								<li>
-									<a href="Avances.html">
-										<i class="material-icons" aria-hidden="true">folder_open</i>
-										<span>Avances y Documentación</span>
-									</a>
-								</li>
-								<li>
-									<a href="Identidad-de-Marca.html">
-										<i class="material-icons" aria-hidden="true">palette</i>
-										<span>Identidad de Marca</span>
-									</a>
-								</li>
-								<li class="sub-active">
-									<a aria-current="page" href="Accesibilidad.html">
-										<i class="material-icons" aria-hidden="true">accessibility_new</i>
-										<span>Accesibilidad e Inclusión</span>
-									</a>
-								</li>
-							</ul>
-						</li>
-						<li><a href="Contacto.html">Contacto</a></li>
-					</ul>
-					<button aria-label="Cambiar tema" class="boton-tema" id="boton-tema" title="Cambiar tema" type="button">
-						<i class="material-icons" id="icono-tema">light_mode</i>
-					</button>
-				</div>
-			</nav>
-		</header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accesibilidad e Inclusión | ElPuntoTech</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <script src="js/theme.js"></script>
+</head>
+<body>
 
-		<main class="contenido-principal">
-			<section class="seccion-accesibilidad">
-				<div class="contenedor-pagina">
+  <div class="layout-app-pc">
 
-					<!-- Subbarra de navegación informativa -->
-					<div class="subbarra-informativa animar-entrada">
-						<span class="ruta-informativa">
-							<i class="material-icons" aria-hidden="true">info</i>
-							<span>Información del Proyecto / <strong>Accesibilidad</strong></span>
-						</span>
-						<div class="enlaces-subbarra">
-							<a class="pill-subbarra" href="Nosotros.html">Nosotros</a>
-							<a class="pill-subbarra" href="Objetivos.html">Objetivos</a>
-							<a class="pill-subbarra" href="Avances.html">Avances</a>
-							<a class="pill-subbarra" href="Identidad-de-Marca.html">Identidad de Marca</a>
-							<a class="pill-subbarra activa" href="Accesibilidad.html">Accesibilidad</a>
-						</div>
-					</div>
+    <aside class="barra-lateral" aria-label="Navegación lateral principal">
+      <a class="cabecera-sidebar" href="Index.html#bienvenida">
+        <img class="logo-sidebar" src="img/logo-elpuntotech.svg" alt="Isotipo ElPuntoTech">
+        <div class="info-marca-sidebar">
+          <span class="titulo-marca-sidebar">ElPuntoTech</span>
+          <span class="subtitulo-marca-sidebar">PLATAFORMA POS · PC</span>
+        </div>
+      </a>
 
-					<!-- 1. Encabezado y contextualización de la discapacidad auditiva -->
-					<div class="tarjeta-inicio tarjeta-presentacion animar-entrada retraso-1">
-						<div class="contenido-inicio contenido-accesibilidad-encabezado">
-							<span class="etiqueta-inicio">INCLUSIÓN Y DISEÑO ACCESIBLE</span>
-							<h1 class="titulo-inicio">Accesibilidad para Personas con Discapacidad Auditiva</h1>
-							<p class="resumen-inicio">
-								¿Qué es la discapacidad auditiva y por qué debemos diseñar interfaces inclusivas?
-							</p>
-							<p class="descripcion-inicio">
-								La <strong>discapacidad auditiva</strong> es la pérdida de la capacidad de escuchar o percibir sonidos,
-								la cual puede presentarse de forma <strong>total o gradual</strong>. Es fundamental comprender que no todas
-								las personas con discapacidad auditiva tienen las mismas condiciones ni necesidades: algunas conservan mayor
-								resto auditivo, otras no la padecen desde el nacimiento —por lo que aún pueden emitir el habla— y otras
-								desarrollan habilidades como la lectura labial. Por ello, es necesario aplicar estrategias que las integren
-								de forma activa en el uso del software.
-							</p>
-						</div>
-					</div>
+      <nav class="nav-lateral">
+        
+        <span class="grupo-etiqueta-sidebar">Sistema POS</span>
+        <a class="item-nav-lateral" href="Index.html#bienvenida">
+          <i class="material-icons" aria-hidden="true">home</i>
+          <span>Inicio / Bienvenida</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#facturacion">
+          <i class="material-icons" aria-hidden="true">point_of_sale</i>
+          <span>Facturación</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#catalogo">
+          <i class="material-icons" aria-hidden="true">inventory_2</i>
+          <span>Inventario y Catálogo</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#directorio">
+          <i class="material-icons" aria-hidden="true">groups</i>
+          <span>Clientes y Proveedores</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#opciones">
+          <i class="material-icons" aria-hidden="true">settings</i>
+          <span>Opciones y Configuración</span>
+        </a>
+        
 
-					<!-- 2. Estrategias en plataformas y servicios existentes -->
-					<div class="encabezado-bloque animar-entrada retraso-2">
-						<span class="etiqueta-inicio">REFERENTES ACTUALES</span>
-						<h2 class="titulo-inicio titulo-objetivos">Estrategias Implementadas en Plataformas</h2>
-					</div>
+        <div class="bloque-desplegable-lateral abierto" id="bloque-info-lateral">
+          <button type="button" class="boton-acordeon-lateral" id="btn-acordeon-info" aria-expanded="true">
+            <span class="lado-izq-acordeon">
+              <i class="material-icons" aria-hidden="true">info</i>
+              <span>Información</span>
+            </span>
+            <i class="material-icons flecha-acordeon-lateral" aria-hidden="true">expand_more</i>
+          </button>
+          <div class="submenu-lateral">
+            <a class="enlace-sub-lateral" href="Nosotros.html"><i class="material-icons" aria-hidden="true">groups</i><span>Nosotros (Misión y Visión)</span></a>
+<a class="enlace-sub-lateral" href="Objetivos.html"><i class="material-icons" aria-hidden="true">track_changes</i><span>Objetivos del Proyecto</span></a>
+<a class="enlace-sub-lateral" href="Avances.html"><i class="material-icons" aria-hidden="true">folder_open</i><span>Avances y Documentación</span></a>
+<a class="enlace-sub-lateral" href="Identidad-de-Marca.html"><i class="material-icons" aria-hidden="true">palette</i><span>Identidad de Marca</span></a>
+<a class="enlace-sub-lateral activo" href="Accesibilidad.html"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad e Inclusión</span></a>
+<a class="enlace-sub-lateral" href="Contacto.html"><i class="material-icons" aria-hidden="true">mail_outline</i><span>Contacto</span></a>
+          </div>
+        </div>
+      </nav>
 
-					<div class="tarjetas-accesibilidad animar-entrada retraso-3">
-						<article class="tarjeta-inicio tarjeta-accesibilidad tarjeta-interactiva">
-							<div class="contenido-accesibilidad">
-								<div class="cabecera-ficha-accesibilidad">
-									<span class="icono-identidad material-icons" aria-hidden="true">record_voice_over</span>
-									<span class="etiqueta-avance">Plataforma Colaborativa</span>
-								</div>
-								<h3 class="titulo-identidad">Microsoft Teams</h3>
-								<p class="descripcion-inicio">
-									Incorpora la opción de <strong>transcribir en tiempo real</strong> las conversaciones y permite
-									notificar con anticipación a los participantes cuando asiste una persona con discapacidad auditiva,
-									facilitando la gestión y presencia de un intérprete durante la sesión.
-								</p>
-							</div>
-						</article>
+      
+        <div class="pie-sidebar">
+          <a class="boton-salir-sidebar" href="Index.html#bienvenida" style="text-decoration:none;">
+            <i class="material-icons" aria-hidden="true">arrow_back</i>
+            <span>Volver al Sistema POS</span>
+          </a>
+        </div>
+        
+    </aside>
 
-						<article class="tarjeta-inicio tarjeta-accesibilidad tarjeta-interactiva">
-							<div class="contenido-accesibilidad">
-								<div class="cabecera-ficha-accesibilidad">
-									<span class="icono-identidad material-icons" aria-hidden="true">video_call</span>
-									<span class="etiqueta-avance estado-completado">Colombia · MinTIC</span>
-								</div>
-								<h3 class="titulo-identidad">Signos en Red</h3>
-								<p class="descripcion-inicio">
-									Servicio habilitado en Colombia por el <strong>Ministerio TIC</strong>, mediante el cual las personas
-									con discapacidad auditiva pueden llamar a un intérprete por videollamada para que traduzca en tiempo real
-									la comunicación con sus contactos personales y trámites cotidianos.
-								</p>
-							</div>
-						</article>
-					</div>
+    <div class="area-derecha-app">
+      <header class="topbar-pc">
+        <div class="ruta-topbar">
+          <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
+          <span>ElPuntoTech / <strong id="ruta-actual-topbar">Información / Accesibilidad e Inclusión</strong></span>
+        </div>
+        <div class="controles-topbar">
+          <div class="chip-usuario-topbar">
+            <i class="material-icons" aria-hidden="true">account_circle</i>
+            <span id="topbar-usuario-nombre">Invitado Demo</span>
+            <span class="rol-badge-topbar" id="topbar-usuario-rol">PC</span>
+          </div>
+          <button type="button" class="boton-tema" id="boton-tema" title="Cambiar tema" aria-label="Cambiar tema">
+            <i class="material-icons" aria-hidden="true">light_mode</i>
+          </button>
+        </div>
+      </header>
+    
+      <main class="contenido-workspace animar-vista">
+        <div class="tarjeta-seccion">
+          <span class="etiqueta-seccion">INCLUSIÓN Y DISEÑO ACCESIBLE</span>
+          <h1 class="titulo-seccion">Accesibilidad para Personas con Discapacidad Auditiva</h1>
+          <p class="subtitulo-seccion">¿Qué es la discapacidad auditiva y por qué debemos diseñar interfaces inclusivas?</p>
+          <p class="texto-seccion">
+            La <strong>discapacidad auditiva</strong> es la pérdida de la capacidad de escuchar o percibir sonidos, la cual puede presentarse de forma total o gradual. Por ello, es necesario aplicar estrategias visuales y de traducción que integren de forma activa a todos los usuarios en el uso del software POS.
+          </p>
+        </div>
 
-					<!-- 3. Herramientas aplicables en nuestra web -->
-					<div class="tarjeta-inicio tarjeta-bloque-accesibilidad revelar-scroll">
-						<div class="contenido-bloque-accesibilidad">
-							<span class="icono-identidad material-icons" aria-hidden="true">accessibility_new</span>
-							<span class="etiqueta-inicio">SOLUCIONES PARA ELPUNTOTECH</span>
-							<h2 class="titulo-identidad">Herramientas Aplicables en Nuestra Web</h2>
-							<p class="descripcion-inicio">
-								Con el objetivo de que los usuarios puedan interactuar y comprender la plataforma sin barreras
-								de comunicación, se contemplan las siguientes herramientas de apoyo visual y traducción:
-							</p>
+        <div class="grid-dos-columnas">
+          <article class="tarjeta-seccion" style="margin-bottom:0;">
+            <span class="badge-mono">REFERENTE COLABORATIVO</span>
+            <h2 style="margin:0.65rem 0 0.5rem;font-size:1.35rem;">Microsoft Teams</h2>
+            <p class="texto-seccion">
+              Incorpora transcripción en tiempo real de conversaciones y permite notificar con anticipación cuando asiste una persona con discapacidad auditiva para facilitar la presencia de un intérprete.
+            </p>
+          </article>
 
-							<div class="cuadricula-herramientas-accesibilidad">
-								<article class="ficha-herramienta">
-									<div class="cabecera-herramienta">
-										<span class="icono-herramienta material-icons" aria-hidden="true">sign_language</span>
-										<span class="etiqueta-avance estado-completado">Lengua de Señas Colombiana</span>
-									</div>
-									<h3 class="titulo-avance">Hetah</h3>
-									<p class="descripcion-inicio texto-compacto">
-										Permite generar videos en <strong>Lengua de Señas Colombiana (LSC)</strong> usando un asistente
-										visual. Funciona redactando el texto que se desea comunicar para que un intérprete virtual lo
-										traduzca de forma clara, con buena calidad de imagen e incluso permitiendo cambiar la velocidad
-										de reproducción según se requiera.
-									</p>
-								</article>
+          <article class="tarjeta-seccion" style="margin-bottom:0;">
+            <span class="badge-mono">COLOMBIA · MINTIC</span>
+            <h2 style="margin:0.65rem 0 0.5rem;font-size:1.35rem;">Signos en Red</h2>
+            <p class="texto-seccion">
+              Servicio habilitado en Colombia por el Ministerio TIC que permite llamar a un intérprete por videollamada para traducir en tiempo real la comunicación cotidiana y trámites.
+            </p>
+          </article>
+        </div>
 
-								<article class="ficha-herramienta">
-									<div class="cabecera-herramienta">
-										<span class="icono-herramienta material-icons" aria-hidden="true">interpreter_mode</span>
-										<span class="etiqueta-avance">Intérprete Animado</span>
-									</div>
-									<h3 class="titulo-avance">Vozual</h3>
-									<p class="descripcion-inicio texto-compacto">
-										Aplicación enfocada en lograr una mejor comunicación con el usuario: recibe texto escrito y,
-										mediante un <strong>intérprete animado</strong>, traduce lo dicho directamente a lenguaje de señas
-										en pantalla.
-									</p>
-								</article>
+        <div class="tarjeta-seccion">
+          <span class="etiqueta-seccion">SOLUCIONES APLICABLES</span>
+          <h2 style="margin:0 0 1rem;font-size:1.45rem;">Herramientas de Apoyo Visual en ElPuntoTech</h2>
+          <div class="grid-dos-columnas" style="margin-bottom:0;">
+            <div style="padding:1.25rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;">
+              <h3 style="margin:0 0 0.4rem;">Hetah (Lengua de Señas Colombiana)</h3>
+              <p class="texto-seccion" style="font-size:0.9rem;">Genera videos en LSC mediante un asistente visual a partir de texto redactado, permitiendo ajustar velocidad de reproducción.</p>
+            </div>
+            <div style="padding:1.25rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;">
+              <h3 style="margin:0 0 0.4rem;">Vozual (Intérprete Animado)</h3>
+              <p class="texto-seccion" style="font-size:0.9rem;">Recibe texto escrito y lo traduce directamente a lenguaje de señas en pantalla mediante un avatar animado.</p>
+            </div>
+            <div style="padding:1.25rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;">
+              <h3 style="margin:0 0 0.4rem;">Subtítulos en Contenido Audiovisual</h3>
+              <p class="texto-seccion" style="font-size:0.9rem;">Subtitulado sincronizado para tutoriales de capacitación y demostraciones de uso del punto de venta.</p>
+            </div>
+            <div style="padding:1.25rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;">
+              <h3 style="margin:0 0 0.4rem;">TraduceSeña</h3>
+              <p class="texto-seccion" style="font-size:0.9rem;">Apoyo mediante cámara para reconocimiento de gestos y aprendizaje activo de lengua de señas.</p>
+            </div>
+          </div>
+        </div>
+      </main>
 
-								<article class="ficha-herramienta">
-									<div class="cabecera-herramienta">
-										<span class="icono-herramienta material-icons" aria-hidden="true">closed_caption</span>
-										<span class="etiqueta-avance">Contenido Audiovisual</span>
-									</div>
-									<h3 class="titulo-avance">Subtítulos</h3>
-									<p class="descripcion-inicio texto-compacto">
-										Es la herramienta más común y efectiva para todo <strong>contenido audiovisual</strong> (tutoriales,
-										videos de capacitación y demostraciones del sistema), permitiendo comprender de manera directa
-										cualquier explicación sonora.
-									</p>
-								</article>
+      <footer class="pie-workspace">
+        <div>
+          <strong>ElPuntoTech</strong> · Proyecto Integrador · Universidad del Valle – Sede Tuluá
+        </div>
+        <div>
+          Equipo: Brayan Urquijo · Nicolle Puin · Santiago Torres · Karen Vanessa
+        </div>
+      </footer>
+    </div>
 
-								<article class="ficha-herramienta">
-									<div class="cabecera-herramienta">
-										<span class="icono-herramienta material-icons" aria-hidden="true">videocam</span>
-										<span class="etiqueta-avance">Aprendizaje y Cámara</span>
-									</div>
-									<h3 class="titulo-avance">TraduceSeña</h3>
-									<p class="descripcion-inicio texto-compacto">
-										Herramienta que facilita el aprendizaje del lenguaje de señas: mediante la <strong>cámara</strong>
-										toma la imagen del usuario y traduce los ggitestos que realiza, fomentando el aprendizaje activo y
-										la comunicación inclusiva.
-									</p>
-								</article>
-							</div>
-						</div>
-					</div>
-
-				</div>
-			</section>
-		</main>
-
-		<footer class="pie-pagina">
-			<div class="contenedor-pagina">
-				<div class="distribucion-pie">
-					<div class="marca-pie">
-						<img class="logo-pie" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<div><span class="titulo-pie">ElPuntoTech</span></div>
-					</div>
-					<div class="datos-grupo">
-						<span class="encabezado-pie">Datos del grupo</span>
-						<p class="texto-pie">Asignatura: Proyecto Integrador</p>
-						<span class="etiqueta-integrantes">Equipo responsable</span>
-						<ul class="lista-integrantes">
-							<li>Brayan Urquijo</li>
-							<li>Nicolle Puin</li>
-							<li>Santiago Torres</li>
-							<li>Karen Vanessa</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</footer>
-
-		<script src="js/app.js"></script>
-		<script src="js/ui-enhancements.js"></script>
-	</body>
+  </div>
+  <script src="js/app.js"></script>
+</body>
 </html>

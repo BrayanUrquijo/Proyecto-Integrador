@@ -1,238 +1,179 @@
 <!DOCTYPE html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Contacto | ElPuntoTech</title>
-		<link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-		<link href="css/styles.css" rel="stylesheet">
-		<script src="js/theme.js"></script>
-	</head>
-	<body class="cuerpo-aplicacion">
-		<header class="encabezado-principal">
-			<nav class="barra-navegacion">
-				<div class="contenedor-pagina contenedor-navegacion">
-					<a class="marca-navegacion" href="Index.html">
-						<img class="logo-marca" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<span class="nombre-marca">ElPuntoTech</span>
-						<span class="etiqueta-version-nav">CONCEPTO POS</span>
-					</a>
-					<ul class="enlaces-navegacion">
-						<li><a href="Index.html">Inicio</a></li>
-						<li><a href="Index.html#catalogo-preview">Catálogo</a></li>
-						<li><a href="Index.html#sistema-pos">Sistema POS</a></li>
-						<li class="item-desplegable">
-							<button class="boton-desplegable-nav" type="button" aria-expanded="false" aria-haspopup="true">
-								<span>Información</span>
-								<i class="material-icons icono-flecha-nav" aria-hidden="true">expand_more</i>
-							</button>
-							<ul class="menu-desplegable-nav" role="menu">
-								<li>
-									<a href="Nosotros.html">
-										<i class="material-icons" aria-hidden="true">groups</i>
-										<span>Nosotros (Misión y Visión)</span>
-									</a>
-								</li>
-								<li>
-									<a href="Objetivos.html">
-										<i class="material-icons" aria-hidden="true">track_changes</i>
-										<span>Objetivos del Proyecto</span>
-									</a>
-								</li>
-								<li>
-									<a href="Avances.html">
-										<i class="material-icons" aria-hidden="true">folder_open</i>
-										<span>Avances y Documentación</span>
-									</a>
-								</li>
-								<li>
-									<a href="Identidad-de-Marca.html">
-										<i class="material-icons" aria-hidden="true">palette</i>
-										<span>Identidad de Marca</span>
-									</a>
-								</li>
-								<li>
-									<a href="Accesibilidad.html">
-										<i class="material-icons" aria-hidden="true">accessibility_new</i>
-										<span>Accesibilidad e Inclusión</span>
-									</a>
-								</li>
-							</ul>
-						</li>
-						<li class="active">
-							<a aria-current="page" href="Contacto.html">Contacto</a>
-						</li>
-					</ul>
-					<button aria-label="Cambiar tema" class="boton-tema" id="boton-tema" title="Cambiar tema" type="button">
-						<i class="material-icons" id="icono-tema">light_mode</i>
-					</button>
-				</div>
-			</nav>
-		</header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | ElPuntoTech</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <script src="js/theme.js"></script>
+</head>
+<body>
 
-		<main class="contenido-principal">
-			<section class="seccion-contacto">
-				<div class="contenedor-pagina">
+  <div class="layout-app-pc">
 
-					<!-- Tarjeta Encabezado / Presentación -->
-					<div class="tarjeta-inicio tarjeta-contacto-hero animar-entrada">
-						<div class="contenido-tarjeta">
-							<div class="contenido-inicio contenido-contacto-encabezado">
-								<span class="etiqueta-inicio">CANALES DE COMUNICACIÓN</span>
-								<h1 class="titulo-inicio">Contacto</h1>
-								<p class="resumen-inicio">
-									Comunícate con el equipo de desarrollo de ElPuntoTech
-								</p>
-								<p class="descripcion-inicio">
-									¿Tienes preguntas sobre el sistema POS o deseas dejar alguna sugerencia para el desarrollo de la plataforma? Llena el formulario y envía tu mensaje a nuestro equipo de desarrollo.
-								</p>
-							</div>
-						</div>
-					</div>
+    <aside class="barra-lateral" aria-label="Navegación lateral principal">
+      <a class="cabecera-sidebar" href="Index.html#bienvenida">
+        <img class="logo-sidebar" src="img/logo-elpuntotech.svg" alt="Isotipo ElPuntoTech">
+        <div class="info-marca-sidebar">
+          <span class="titulo-marca-sidebar">ElPuntoTech</span>
+          <span class="subtitulo-marca-sidebar">PLATAFORMA POS · PC</span>
+        </div>
+      </a>
 
-					<!-- Formulario de Contacto e Información Institucional -->
-					<div class="distribucion-contacto animar-entrada retraso-1">
-						<div class="tarjeta-inicio tarjeta-formulario">
-							<div class="contenido-tarjeta-contacto">
-								<span class="icono-identidad material-icons" aria-hidden="true">mail_outline</span>
-								<span class="etiqueta-inicio">FORMULARIO DIRECTO</span>
-								<h2 class="titulo-inicio titulo-bloque-contacto">Envíanos un mensaje</h2>
-								<p class="descripcion-formulario">
-									Ingresa tus datos a continuación. Todos los campos marcados con (*) son obligatorios.
-								</p>
+      <nav class="nav-lateral">
+        
+        <span class="grupo-etiqueta-sidebar">Sistema POS</span>
+        <a class="item-nav-lateral" href="Index.html#bienvenida">
+          <i class="material-icons" aria-hidden="true">home</i>
+          <span>Inicio / Bienvenida</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#facturacion">
+          <i class="material-icons" aria-hidden="true">point_of_sale</i>
+          <span>Facturación</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#catalogo">
+          <i class="material-icons" aria-hidden="true">inventory_2</i>
+          <span>Inventario y Catálogo</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#directorio">
+          <i class="material-icons" aria-hidden="true">groups</i>
+          <span>Clientes y Proveedores</span>
+        </a>
+        <a class="item-nav-lateral" href="Index.html#opciones">
+          <i class="material-icons" aria-hidden="true">settings</i>
+          <span>Opciones y Configuración</span>
+        </a>
+        
 
-								<div id="mensaje-exito" class="mensaje-exito oculto" role="alert"></div>
+        <div class="bloque-desplegable-lateral abierto" id="bloque-info-lateral">
+          <button type="button" class="boton-acordeon-lateral" id="btn-acordeon-info" aria-expanded="true">
+            <span class="lado-izq-acordeon">
+              <i class="material-icons" aria-hidden="true">info</i>
+              <span>Información</span>
+            </span>
+            <i class="material-icons flecha-acordeon-lateral" aria-hidden="true">expand_more</i>
+          </button>
+          <div class="submenu-lateral">
+            <a class="enlace-sub-lateral" href="Nosotros.html"><i class="material-icons" aria-hidden="true">groups</i><span>Nosotros (Misión y Visión)</span></a>
+<a class="enlace-sub-lateral" href="Objetivos.html"><i class="material-icons" aria-hidden="true">track_changes</i><span>Objetivos del Proyecto</span></a>
+<a class="enlace-sub-lateral" href="Avances.html"><i class="material-icons" aria-hidden="true">folder_open</i><span>Avances y Documentación</span></a>
+<a class="enlace-sub-lateral" href="Identidad-de-Marca.html"><i class="material-icons" aria-hidden="true">palette</i><span>Identidad de Marca</span></a>
+<a class="enlace-sub-lateral" href="Accesibilidad.html"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad e Inclusión</span></a>
+<a class="enlace-sub-lateral activo" href="Contacto.html"><i class="material-icons" aria-hidden="true">mail_outline</i><span>Contacto</span></a>
+          </div>
+        </div>
+      </nav>
 
-								<form id="formulario-contacto" class="formulario-contacto" novalidate>
-									<div class="grupo-campo">
-										<label for="nombre" class="etiqueta-campo">
-											<i class="material-icons icono-campo">person</i>
-											<span>Nombre completo *</span>
-										</label>
-										<input type="text" id="nombre" name="nombre" class="entrada-texto" placeholder="Ej. Juan Pérez" autocomplete="name">
-										<span class="mensaje-error" id="error-nombre"></span>
-									</div>
+      
+        <div class="pie-sidebar">
+          <a class="boton-salir-sidebar" href="Index.html#bienvenida" style="text-decoration:none;">
+            <i class="material-icons" aria-hidden="true">arrow_back</i>
+            <span>Volver al Sistema POS</span>
+          </a>
+        </div>
+        
+    </aside>
 
-									<div class="grupo-campo">
-										<label for="correo" class="etiqueta-campo">
-											<i class="material-icons icono-campo">email</i>
-											<span>Correo electrónico *</span>
-										</label>
-										<input type="email" id="correo" name="correo" class="entrada-texto" placeholder="nombrecorreo@correounivalle.edu.co" autocomplete="email">
-										<span class="mensaje-error" id="error-correo"></span>
-									</div>
+    <div class="area-derecha-app">
+      <header class="topbar-pc">
+        <div class="ruta-topbar">
+          <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
+          <span>ElPuntoTech / <strong id="ruta-actual-topbar">Información / Contacto</strong></span>
+        </div>
+        <div class="controles-topbar">
+          <div class="chip-usuario-topbar">
+            <i class="material-icons" aria-hidden="true">account_circle</i>
+            <span id="topbar-usuario-nombre">Invitado Demo</span>
+            <span class="rol-badge-topbar" id="topbar-usuario-rol">PC</span>
+          </div>
+          <button type="button" class="boton-tema" id="boton-tema" title="Cambiar tema" aria-label="Cambiar tema">
+            <i class="material-icons" aria-hidden="true">light_mode</i>
+          </button>
+        </div>
+      </header>
+    
+      <main class="contenido-workspace animar-vista">
+        <div class="tarjeta-seccion">
+          <span class="etiqueta-seccion">CANALES DE COMUNICACIÓN</span>
+          <h1 class="titulo-seccion">Contacto</h1>
+          <p class="subtitulo-seccion">Comunícate con el equipo de desarrollo de ElPuntoTech</p>
+          <p class="texto-seccion">
+            ¿Tienes preguntas sobre el sistema POS o deseas dejar alguna sugerencia para el desarrollo de la plataforma? Completa el formulario y envía tu mensaje.
+          </p>
+        </div>
 
-									<div class="grupo-campo">
-										<label for="mensaje" class="etiqueta-campo">
-											<i class="material-icons icono-campo">chat</i>
-											<span>Mensaje *</span>
-										</label>
-										<textarea id="mensaje" name="mensaje" class="area-texto materialize-textarea" rows="4" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
-										<span class="mensaje-error" id="error-mensaje"></span>
-									</div>
+        <div class="grid-dos-columnas">
+          <div class="tarjeta-seccion" style="margin-bottom:0;">
+            <h2 style="margin:0 0 1rem;font-size:1.35rem;">Envíanos un mensaje</h2>
 
-									<div class="acciones-formulario">
-										<button type="submit" class="btn waves-effect waves-light boton-enviar" id="boton-enviar">
-											<span>Enviar mensaje</span>
-											<i class="material-icons right">send</i>
-										</button>
-										<button type="button" class="btn-flat boton-limpiar" id="boton-limpiar">
-											<i class="material-icons left">delete_sweep</i>
-											<span>Limpiar</span>
-										</button>
-									</div>
-								</form>
-							</div>
-						</div>
+            <div id="mensaje-exito" style="display:none;padding:0.85rem 1rem;margin-bottom:1rem;border-radius:7px;background:rgba(16,185,129,0.14);border:1px solid #10b981;color:#10b981;font-size:0.9rem;" role="alert"></div>
 
-						<aside class="tarjeta-inicio tarjeta-info-contacto">
-							<div class="contenido-tarjeta-contacto">
-								<span class="icono-identidad material-icons" aria-hidden="true">support_agent</span>
-								<span class="etiqueta-inicio">INFORMACIÓN GENERAL</span>
-								<h2 class="titulo-inicio titulo-bloque-contacto">Equipo y Proyecto</h2>
-								<p class="descripcion-formulario">
-									Canales de referencia académica y soporte del sistema POS ElPuntoTech.
-								</p>
+            <form id="formulario-contacto" novalidate>
+              <div class="grupo-input-pos">
+                <label for="nombre">Nombre completo *</label>
+                <input type="text" id="nombre" class="input-pos" placeholder="Ej. Juan Pérez">
+                <span id="error-nombre" style="color:#ef4444;font-size:0.8rem;"></span>
+              </div>
 
-								<ul class="lista-canales-contacto">
-									<li class="item-canal">
-										<span class="icono-canal-marco">
-											<i class="material-icons" aria-hidden="true">school</i>
-										</span>
-										<div class="detalle-canal">
-											<strong class="titulo-canal">Contexto Académico</strong>
-											<span class="texto-canal">Asignatura: Proyecto Integrador</span>
-											<span class="subtexto-canal">Universidad del Valle · Sede Tuluá</span>
-										</div>
-									</li>
+              <div class="grupo-input-pos">
+                <label for="correo">Correo electrónico *</label>
+                <input type="email" id="correo" class="input-pos" placeholder="usuario@correounivalle.edu.co">
+                <span id="error-correo" style="color:#ef4444;font-size:0.8rem;"></span>
+              </div>
 
-									<li class="item-canal">
-										<span class="icono-canal-marco">
-											<i class="material-icons" aria-hidden="true">groups</i>
-										</span>
-										<div class="detalle-canal">
-											<strong class="titulo-canal">Integrantes del Equipo</strong>
-											<span class="texto-canal">Brayan Urquijo · Nicolle Puin</span>
-											<span class="subtexto-canal">Santiago Torres · Karen Vanessa</span>
-										</div>
-									</li>
+              <div class="grupo-input-pos">
+                <label for="mensaje">Mensaje *</label>
+                <textarea id="mensaje" class="input-pos" style="height:110px;padding-top:0.75rem;resize:vertical;" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+                <span id="error-mensaje" style="color:#ef4444;font-size:0.8rem;"></span>
+              </div>
 
-									<li class="item-canal">
-										<span class="icono-canal-marco">
-											<i class="material-icons" aria-hidden="true">schedule</i>
-										</span>
-										<div class="detalle-canal">
-											<strong class="titulo-canal">Atención de Sugerencias</strong>
-											<span class="texto-canal">Recepción continua vía formulario web</span>
-											<span class="subtexto-canal">Retroalimentación para futuras versiones</span>
-										</div>
-									</li>
-								</ul>
+              <div style="display:flex;gap:0.75rem;">
+                <button type="submit" class="btn-pos-primario">
+                  <i class="material-icons" style="font-size:1.05rem;">send</i>Enviar mensaje
+                </button>
+                <button type="button" class="btn-pos-secundario" id="boton-limpiar">Limpiar</button>
+              </div>
+            </form>
+          </div>
 
-								<div class="caja-estado-soporte">
-									<span class="indicador-pulso" aria-hidden="true"></span>
-									<span class="texto-estado">Canal de mensajes activo para comentarios y mejoras</span>
-								</div>
-							</div>
-						</aside>
-					</div>
+          <aside class="tarjeta-seccion" style="margin-bottom:0;">
+            <h2 style="margin:0 0 1rem;font-size:1.35rem;">Equipo y Contexto Académico</h2>
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              <div style="padding:1rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;">
+                <strong style="display:block;color:var(--text-primary);">Asignatura</strong>
+                <span style="color:var(--text-secondary);font-size:0.9rem;">Proyecto Integrador · Ingeniería de Sistemas</span><br>
+                <span style="color:var(--accent);font-size:0.84rem;">Universidad del Valle · Sede Tuluá</span>
+              </div>
+              <div style="padding:1rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;">
+                <strong style="display:block;color:var(--text-primary);margin-bottom:0.35rem;">Integrantes del Equipo</strong>
+                <span style="color:var(--text-secondary);font-size:0.9rem;">
+                  • Brayan Urquijo<br>
+                  • Nicolle Puin<br>
+                  • Santiago Torres<br>
+                  • Karen Vanessa
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
 
-				</div>
-			</section>
-		</main>
+      <footer class="pie-workspace">
+        <div>
+          <strong>ElPuntoTech</strong> · Proyecto Integrador · Universidad del Valle – Sede Tuluá
+        </div>
+        <div>
+          Equipo: Brayan Urquijo · Nicolle Puin · Santiago Torres · Karen Vanessa
+        </div>
+      </footer>
+    </div>
 
-		<footer class="pie-pagina">
-			<div class="contenedor-pagina">
-				<div class="distribucion-pie">
-					<div class="marca-pie">
-						<img class="logo-pie" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<div>
-							<span class="titulo-pie">ElPuntoTech</span>
-						</div>
-					</div>
-					<div class="datos-grupo">
-						<span class="encabezado-pie">Datos del grupo</span>
-						<p class="texto-pie">
-							Asignatura: Proyecto Integrador
-						</p>
-						<span class="etiqueta-integrantes">Equipo responsable</span>
-						<ul class="lista-integrantes">
-							<li>Brayan Urquijo</li>
-							<li>Nicolle Puin</li>
-							<li>Santiago Torres</li>
-							<li>Karen Vanessa</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</footer>
-
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-		<script src="js/app.js"></script>
-		<script src="js/ui-enhancements.js"></script>
-	</body>
+  </div>
+  <script src="js/app.js"></script>
+</body>
 </html>

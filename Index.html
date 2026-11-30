@@ -1,442 +1,651 @@
 <!DOCTYPE html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8">
-		<meta content="width=device-width, initial-scale=1.0" name="viewport">
-		<title>ElPuntoTech | Plataforma POS y Gestión de Electrónica</title>
-		<link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-		<link href="css/styles.css" rel="stylesheet">
-		<script src="js/theme.js"></script>
-	</head>
-	<body class="cuerpo-aplicacion">
-		<header class="encabezado-principal">
-			<nav class="barra-navegacion">
-				<div class="contenedor-pagina contenedor-navegacion">
-					<a class="marca-navegacion" href="Index.html">
-						<img class="logo-marca" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<span class="nombre-marca">ElPuntoTech</span>
-						<span class="etiqueta-version-nav">CONCEPTO POS</span>
-					</a>
-					<ul class="enlaces-navegacion">
-						<li class="active">
-							<a aria-current="page" href="Index.html">Inicio</a>
-						</li>
-						<li>
-							<a href="#catalogo-preview">Catálogo</a>
-						</li>
-						<li>
-							<a href="#sistema-pos">Sistema POS</a>
-						</li>
-						<li class="item-desplegable">
-							<button class="boton-desplegable-nav" type="button" aria-expanded="false" aria-haspopup="true">
-								<span>Información</span>
-								<i class="material-icons icono-flecha-nav" aria-hidden="true">expand_more</i>
-							</button>
-							<ul class="menu-desplegable-nav" role="menu">
-								<li>
-									<a href="Nosotros.html">
-										<i class="material-icons" aria-hidden="true">groups</i>
-										<span>Nosotros (Misión y Visión)</span>
-									</a>
-								</li>
-								<li>
-									<a href="Objetivos.html">
-										<i class="material-icons" aria-hidden="true">track_changes</i>
-										<span>Objetivos del Proyecto</span>
-									</a>
-								</li>
-								<li>
-									<a href="Avances.html">
-										<i class="material-icons" aria-hidden="true">folder_open</i>
-										<span>Avances y Documentación</span>
-									</a>
-								</li>
-								<li>
-									<a href="Identidad-de-Marca.html">
-										<i class="material-icons" aria-hidden="true">palette</i>
-										<span>Identidad de Marca</span>
-									</a>
-								</li>
-								<li>
-									<a href="Accesibilidad.html">
-										<i class="material-icons" aria-hidden="true">accessibility_new</i>
-										<span>Accesibilidad e Inclusión</span>
-									</a>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<a href="Contacto.html">Contacto</a>
-						</li>
-					</ul>
-					<button aria-label="Cambiar tema" class="boton-tema" id="boton-tema" title="Cambiar tema" type="button">
-						<i class="material-icons" id="icono-tema">light_mode</i>
-					</button>
-				</div>
-			</nav>
-		</header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElPuntoTech | Sistema POS y Gestión Comercial</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-elpuntotech.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <script src="js/theme.js"></script>
+</head>
+<body>
 
-		<main class="contenido-principal">
-			<section class="seccion-inicio">
-				<div class="contenedor-pagina">
+  <!-- PANTALLA 1: INICIO DE SESIÓN DEMO (WIREFRAME LOGIN PC + TABLA DE ACCESOS) -->
+  <section class="vista-login-pantalla" id="pantalla-login">
+    <header class="barra-login-superior">
+      <div class="marca-login-top">
+        <img src="img/logo-elpuntotech.svg" alt="Isotipo ElPuntoTech">
+        <span>ElPuntoTech</span>
+        <span class="badge-mono">MODO DEMO · PC</span>
+      </div>
+      <button type="button" class="boton-tema" title="Cambiar tema" aria-label="Cambiar tema">
+        <i class="material-icons" aria-hidden="true">light_mode</i>
+      </button>
+    </header>
 
-					<!-- Banner contextual de la propuesta de software -->
-					<div class="aviso-concepto-software animar-entrada">
-						<div class="texto-aviso-software">
-							<i class="material-icons" aria-hidden="true">developer_board</i>
-							<span>
-								<strong>Propuesta conceptual del software:</strong> Esta vista sienta las bases visuales y funcionales de la futura plataforma POS y catálogo web <strong>ElPuntoTech</strong>.
-							</span>
-						</div>
-						<a class="enlace-documentacion-rapida" href="Avances.html">
-							<span>Ver documentación del proyecto</span>
-							<i class="material-icons" style="font-size:1rem;" aria-hidden="true">arrow_forward</i>
-						</a>
-					</div>
+    <div class="contenedor-login-grid animar-vista">
+      <!-- Tarjeta izquierda: Formulario de Login (fiel al wireframe img10.jpg arriba) -->
+      <div class="tarjeta-login-box">
+        <div class="cabecera-logo-login">
+          <img src="img/logo-elpuntotech.svg" alt="Logo ElPuntoTech">
+          <h1 class="titulo-login-sistema">ElPuntoTech</h1>
+          <p class="subtitulo-login-sistema">Acceso al Punto de Venta y Gestión de Electrónica</p>
+        </div>
 
-					<!-- Hero principal del software -->
-					<div class="tarjeta-inicio animar-entrada retraso-1">
-						<div class="contenido-tarjeta">
-							<div class="distribucion-inicio">
-								<div class="contenido-inicio">
-									<span class="etiqueta-inicio">PLATAFORMA POS PARA ELECTRÓNICA</span>
-									<h1 class="titulo-inicio">ElPuntoTech</h1>
-									<p class="resumen-inicio">
-										Control preciso y tecnología inteligente para tu punto de venta.
-									</p>
-									<p class="descripcion-inicio">
-										Sistema integral pensado para comercios y distribuidoras de productos electrónicos: centraliza el inventario en tiempo real, agiliza la facturación al detal y al por mayor, y organiza los permisos por perfil de usuario (Administrador, Gerente y Cajero).
-									</p>
-									<div class="acciones-hero">
-										<a class="boton-avance" href="#catalogo-preview">
-											<i class="material-icons" aria-hidden="true">storefront</i>
-											<span>Vista previa de productos</span>
-										</a>
-										<a class="boton-avance boton-avance-secundario" href="#sistema-pos">
-											<i class="material-icons" aria-hidden="true">admin_panel_settings</i>
-											<span>Explorar roles y módulos</span>
-										</a>
-									</div>
-								</div>
-								<div class="imagen-inicio">
-									<div class="marco-logo">
-										<img class="logo-principal" src="img/logo-elpuntotech.svg" alt="Logo de ElPuntoTech">
-										<div class="estado-prototipo-hero">
-											<span class="indicador-pulso" aria-hidden="true"></span>
-											<span>Inventario · Facturación · Roles</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+        <div class="alerta-login-error" id="alerta-login-error" role="alert"></div>
 
-					<!-- Sección 1: Vista previa de productos destacados (Wireframe Web/Móvil) -->
-					<div class="bloque-seccion-inicio revelar-scroll" id="catalogo-preview">
-						<div class="cabecera-seccion-inicio">
-							<div>
-								<span class="etiqueta-inicio">VISTA PREVIA DEL CATÁLOGO</span>
-								<h2 class="titulo-inicio titulo-objetivos">Productos Destacados de Electrónica</h2>
-							</div>
-							<div class="barra-carrito-simulado" aria-live="polite">
-								<i class="material-icons" aria-hidden="true">shopping_cart</i>
-								<span>Pedido de prueba:</span>
-								<span class="contador-carrito" id="contador-items-sim">0 ítems</span>
-								<span>·</span>
-								<span class="contador-carrito" id="total-simulado">$ 0</span>
-								<button class="boton-reiniciar-sim" id="boton-reiniciar-sim" type="button" title="Limpiar pedido de prueba">Limpiar</button>
-							</div>
-						</div>
+        <form id="form-login-demo" novalidate>
+          <div class="grupo-input-pos">
+            <label for="login-usuario">
+              <i class="material-icons" aria-hidden="true">person</i>
+              <span>Usuario</span>
+            </label>
+            <input type="text" id="login-usuario" class="input-pos" placeholder="Ej. caja.mostrador01" autocomplete="username">
+          </div>
 
-						<div class="cuadricula-productos-preview">
-							<!-- Producto 1 -->
-							<article class="tarjeta-producto-preview">
-								<div class="visual-producto-preview">
-									<span class="badge-oferta-producto">Destacado</span>
-									<i class="material-icons" aria-hidden="true">memory</i>
-								</div>
-								<div class="cuerpo-producto-preview">
-									<span class="sku-producto">SKU-EL-101</span>
-									<h3 class="nombre-producto-preview">Kit Desarrollo ESP32 Wi-Fi + BT</h3>
-									<p class="desc-producto-preview">
-										Placa de desarrollo dual-core con módulo inalámbrico integrado y cable USB de programación.
-									</p>
-									<div class="pie-producto-preview">
-										<span class="precio-producto-preview">$ 42.000</span>
-										<button class="boton-simular-producto" type="button" data-nombre="Kit Desarrollo ESP32" data-precio="42000">
-											<i class="material-icons" style="font-size:1rem;" aria-hidden="true">add_shopping_cart</i>
-											<span>Simular</span>
-										</button>
-									</div>
-								</div>
-							</article>
+          <div class="grupo-input-pos">
+            <label for="login-clave">
+              <i class="material-icons" aria-hidden="true">lock</i>
+              <span>Contraseña</span>
+            </label>
+            <input type="password" id="login-clave" class="input-pos" placeholder="••••" autocomplete="current-password">
+          </div>
 
-							<!-- Producto 2 -->
-							<article class="tarjeta-producto-preview">
-								<div class="visual-producto-preview">
-									<span class="badge-oferta-producto">Oferta</span>
-									<i class="material-icons" aria-hidden="true">speed</i>
-								</div>
-								<div class="cuerpo-producto-preview">
-									<span class="sku-producto">SKU-EL-204</span>
-									<h3 class="nombre-producto-preview">Multímetro Digital True-RMS</h3>
-									<p class="desc-producto-preview">
-										Medición precisa de voltaje AC/DC, corriente, resistencia, continuidad y capacitancia.
-									</p>
-									<div class="pie-producto-preview">
-										<span class="precio-producto-preview">$ 135.000</span>
-										<button class="boton-simular-producto" type="button" data-nombre="Multímetro Digital True-RMS" data-precio="135000">
-											<i class="material-icons" style="font-size:1rem;" aria-hidden="true">add_shopping_cart</i>
-											<span>Simular</span>
-										</button>
-									</div>
-								</div>
-							</article>
+          <button type="submit" class="btn-pos-primario" style="width:100%;height:44px;margin-top:0.4rem;">
+            <i class="material-icons" style="font-size:1.15rem;" aria-hidden="true">login</i>
+            <span>Iniciar Sesión</span>
+          </button>
+        </form>
 
-							<!-- Producto 3 -->
-							<article class="tarjeta-producto-preview">
-								<div class="visual-producto-preview">
-									<span class="badge-oferta-producto">Disponible</span>
-									<i class="material-icons" aria-hidden="true">precision_manufacturing</i>
-								</div>
-								<div class="cuerpo-producto-preview">
-									<span class="sku-producto">SKU-EL-309</span>
-									<h3 class="nombre-producto-preview">Estación de Soldadura 60W</h3>
-									<p class="desc-producto-preview">
-										Control regulable de temperatura, soporte metálico de seguridad y puntas intercambiables.
-									</p>
-									<div class="pie-producto-preview">
-										<span class="precio-producto-preview">$ 189.000</span>
-										<button class="boton-simular-producto" type="button" data-nombre="Estación de Soldadura 60W" data-precio="189000">
-											<i class="material-icons" style="font-size:1rem;" aria-hidden="true">add_shopping_cart</i>
-											<span>Simular</span>
-										</button>
-									</div>
-								</div>
-							</article>
+        <div class="pie-form-login">
+          <button type="button" class="enlace-util-login" id="btn-ayuda-login">
+            <i class="material-icons" style="font-size:1.05rem;" aria-hidden="true">help_outline</i>
+            <span>Ayuda</span>
+          </button>
+          <button type="button" class="enlace-util-login" id="btn-olvido-clave">
+            <i class="material-icons" style="font-size:1.05rem;" aria-hidden="true">key</i>
+            <span>Cambio / Recuperar contraseña</span>
+          </button>
+        </div>
+      </div>
 
-							<!-- Producto 4 -->
-							<article class="tarjeta-producto-preview">
-								<div class="visual-producto-preview">
-									<span class="badge-oferta-producto">Mayorista</span>
-									<i class="material-icons" aria-hidden="true">electrical_services</i>
-								</div>
-								<div class="cuerpo-producto-preview">
-									<span class="sku-producto">SKU-EL-412</span>
-									<h3 class="nombre-producto-preview">Fuente DC Regulable 30V 5A</h3>
-									<p class="desc-producto-preview">
-										Fuente de laboratorio de alta estabilidad con pantalla digital y protección contra cortocircuito.
-									</p>
-									<div class="pie-producto-preview">
-										<span class="precio-producto-preview">$ 320.000</span>
-										<button class="boton-simular-producto" type="button" data-nombre="Fuente DC Regulable 30V 5A" data-precio="320000">
-											<i class="material-icons" style="font-size:1rem;" aria-hidden="true">add_shopping_cart</i>
-											<span>Simular</span>
-										</button>
-									</div>
-								</div>
-							</article>
-						</div>
-					</div>
+      <!-- Tarjeta derecha: Tabla de Cuentas Demo para ingreso rápido -->
+      <div class="tarjeta-tabla-demo">
+        <div class="cabecera-tabla-demo">
+          <div>
+            <span class="etiqueta-seccion" style="margin-bottom:0.2rem;">ENTORNO DE PRUEBAS</span>
+            <h2 style="margin:0;font-size:1.35rem;">Cuentas Demo Disponibles</h2>
+          </div>
+          <span class="badge-mono">3 ROLES ACTIVOS</span>
+        </div>
 
-					<!-- Sección 2: Arquitectura del Sistema POS y Roles de Acceso -->
-					<div class="bloque-seccion-inicio revelar-scroll" id="sistema-pos">
-						<div class="tarjeta-inicio">
-							<div class="panel-roles-pos">
-								<span class="icono-identidad material-icons" aria-hidden="true">hub</span>
-								<span class="etiqueta-inicio">ARQUITECTURA DEL SOFTWARE</span>
-								<h2 class="titulo-inicio titulo-objetivos">Control de Acceso y Roles del Sistema POS</h2>
-								<p class="descripcion-inicio">
-									De acuerdo con el diseño conceptual de <strong>ElPuntoTech</strong>, el acceso al sistema parte de una pantalla de autenticación que habilita vistas y permisos específicos según el perfil del colaborador:
-								</p>
+        <p style="margin:0 0 1.15rem;color:var(--text-secondary);font-size:0.9rem;line-height:1.5;">
+          Selecciona un perfil de la tabla para probar el flujo del sistema según la arquitectura de roles definida para <strong>ElPuntoTech</strong>:
+        </p>
 
-								<div class="selector-roles-tabs" role="tablist" aria-label="Perfiles de usuario del sistema POS">
-									<button class="tab-rol-pos activo" type="button" role="tab" aria-selected="true" data-rol="cajero">
-										<i class="material-icons" style="font-size:1.1rem;" aria-hidden="true">point_of_sale</i>
-										<span>Empleado de Caja</span>
-									</button>
-									<button class="tab-rol-pos" type="button" role="tab" aria-selected="false" data-rol="admin">
-										<i class="material-icons" style="font-size:1.1rem;" aria-hidden="true">manage_accounts</i>
-										<span>Administrador</span>
-									</button>
-									<button class="tab-rol-pos" type="button" role="tab" aria-selected="false" data-rol="gerente">
-										<i class="material-icons" style="font-size:1.1rem;" aria-hidden="true">analytics</i>
-										<span>Gerente</span>
-									</button>
-								</div>
+        <table class="tabla-pos" aria-label="Tabla de usuarios demo">
+          <thead>
+            <tr>
+              <th>Perfil / Rol</th>
+              <th>Usuario</th>
+              <th>Clave</th>
+              <th>Módulos Habilitados</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--text-primary);">Empleado de Caja</strong></td>
+              <td class="celda-codigo">caja.mostrador01</td>
+              <td class="celda-codigo">1234</td>
+              <td>Facturación, Catálogo, Clientes</td>
+              <td>
+                <div class="acciones-celda-demo">
+                  <button type="button" class="btn-pos-secundario btn-pos-sm" data-demo-rellenar="caja.mostrador01">Rellenar</button>
+                  <button type="button" class="btn-pos-primario btn-pos-sm" data-demo-entrar="caja.mostrador01">Entrar</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--text-primary);">Administrador</strong></td>
+              <td class="celda-codigo">admin.elpuntotech</td>
+              <td class="celda-codigo">1234</td>
+              <td>Inventario, Roles, Proveedores</td>
+              <td>
+                <div class="acciones-celda-demo">
+                  <button type="button" class="btn-pos-secundario btn-pos-sm" data-demo-rellenar="admin.elpuntotech">Rellenar</button>
+                  <button type="button" class="btn-pos-primario btn-pos-sm" data-demo-entrar="admin.elpuntotech">Entrar</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--text-primary);">Gerente General</strong></td>
+              <td class="celda-codigo">gerencia.general</td>
+              <td class="celda-codigo">1234</td>
+              <td>Reportes, DIAN, Control Total</td>
+              <td>
+                <div class="acciones-celda-demo">
+                  <button type="button" class="btn-pos-secundario btn-pos-sm" data-demo-rellenar="gerencia.general">Rellenar</button>
+                  <button type="button" class="btn-pos-primario btn-pos-sm" data-demo-entrar="gerencia.general">Entrar</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-								<!-- Detalle Rol 1: Cajero -->
-								<div class="vista-detalle-rol activa" id="panel-rol-cajero">
-									<div>
-										<h3 class="titulo-pilar">Perfil: Empleado de Caja / Vendedor</h3>
-										<p class="descripcion-inicio texto-compacto">
-											Enfocado en la atención rápida en mostrador, cálculo automático de totales y entrega de comprobantes sin descuadres.
-										</p>
-										<ul class="permisos-rol-lista">
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Facturación intuitiva para ventas al detal y al por mayor</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Consulta inmediata de precios y disponibilidad en inventario</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Selección de impresoras de mostrador/almacén y registro de clientes</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Consultor de garantías y devoluciones por número de factura</li>
-										</ul>
-									</div>
-									<div class="tarjeta-login-preview">
-										<span class="etiqueta-inicio" style="margin-bottom:0.4rem;">VISTA PREVIA DE ACCESO</span>
-										<strong class="nombre-bloque-marca">Inicio de Sesión POS</strong>
-										<div class="campo-mock-login">
-											<span>Usuario:</span>
-											<span>caja.mostrador01</span>
-										</div>
-										<div class="campo-mock-login">
-											<span>Permiso:</span>
-											<span>Ventas y Facturación</span>
-										</div>
-										<div class="campo-mock-login">
-											<span>Estado:</span>
-											<span>Listo para desarrollo</span>
-										</div>
-									</div>
-								</div>
+        <div class="nota-ayuda-login" id="caja-info-ayuda-login">
+          <strong>Vista de escritorio (PC):</strong> Al iniciar sesión accederás a la pantalla principal de bienvenida con accesos directos a facturación, configuración, catálogo y documentación del proyecto en el menú lateral.
+        </div>
+      </div>
+    </div>
+  </section>
 
-								<!-- Detalle Rol 2: Administrador -->
-								<div class="vista-detalle-rol" id="panel-rol-admin">
-									<div>
-										<h3 class="titulo-pilar">Perfil: Administrador del Sistema</h3>
-										<p class="descripcion-inicio texto-compacto">
-											Encargado de mantener actualizado el catálogo tecnológico, gestionar cuentas del personal y asegurar la integridad operativa.
-										</p>
-										<ul class="permisos-rol-lista">
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Creación, edición y actualización de precios y stock de productos</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Asignación y modificación de roles y permisos de acceso</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Registro de proveedores tecnológicos y marcas distribuidas</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Auditoría del histórico de ventas para soporte ante errores</li>
-										</ul>
-									</div>
-									<div class="tarjeta-login-preview">
-										<span class="etiqueta-inicio" style="margin-bottom:0.4rem;">VISTA PREVIA DE ACCESO</span>
-										<strong class="nombre-bloque-marca">Inicio de Sesión POS</strong>
-										<div class="campo-mock-login">
-											<span>Usuario:</span>
-											<span>admin.elpuntotech</span>
-										</div>
-										<div class="campo-mock-login">
-											<span>Permiso:</span>
-											<span>Inventario y Roles</span>
-										</div>
-										<div class="campo-mock-login">
-											<span>Estado:</span>
-											<span>Listo para desarrollo</span>
-										</div>
-									</div>
-								</div>
+  <!-- PANTALLA 2: APLICACIÓN PC POST-LOGIN (SIDEBAR LATERAL + VISTAS) -->
+  <div class="layout-app-pc oculto" id="app-pc">
 
-								<!-- Detalle Rol 3: Gerente -->
-								<div class="vista-detalle-rol" id="panel-rol-gerente">
-									<div>
-										<h3 class="titulo-pilar">Perfil: Gerente General</h3>
-										<p class="descripcion-inicio texto-compacto">
-											Visión global del negocio para analizar el rendimiento comercial, configurar datos legales y tomar decisiones estratégicas.
-										</p>
-										<ul class="permisos-rol-lista">
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Reportes gráficos de ventas e ingresos diarios, mensuales y anuales</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Panel de gestión empresarial (NIT, dirección, logo y datos de factura)</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Seguimiento de pedidos pendientes y contacto directo con proveedores</li>
-											<li><i class="material-icons" aria-hidden="true">check_circle</i>Supervisión integral de inventario, histórico de ventas y personal</li>
-										</ul>
-									</div>
-									<div class="tarjeta-login-preview">
-										<span class="etiqueta-inicio" style="margin-bottom:0.4rem;">VISTA PREVIA DE ACCESO</span>
-										<strong class="nombre-bloque-marca">Inicio de Sesión POS</strong>
-										<div class="campo-mock-login">
-											<span>Usuario:</span>
-											<span>gerencia.general</span>
-										</div>
-										<div class="campo-mock-login">
-											<span>Permiso:</span>
-											<span>Reportes y Dirección</span>
-										</div>
-										<div class="campo-mock-login">
-											<span>Estado:</span>
-											<span>Listo para desarrollo</span>
-										</div>
-									</div>
-								</div>
+    <aside class="barra-lateral" aria-label="Navegación lateral principal">
+      <a class="cabecera-sidebar" href="Index.html#bienvenida">
+        <img class="logo-sidebar" src="img/logo-elpuntotech.svg" alt="Isotipo ElPuntoTech">
+        <div class="info-marca-sidebar">
+          <span class="titulo-marca-sidebar">ElPuntoTech</span>
+          <span class="subtitulo-marca-sidebar">PLATAFORMA POS · PC</span>
+        </div>
+      </a>
 
-							</div>
-						</div>
-					</div>
+      <nav class="nav-lateral">
+        
+        <span class="grupo-etiqueta-sidebar">Sistema POS</span>
+        <button type="button" class="item-nav-lateral activo" data-nav-vista="bienvenida">
+          <i class="material-icons" aria-hidden="true">home</i>
+          <span>Inicio / Bienvenida</span>
+        </button>
+        <button type="button" class="item-nav-lateral" data-nav-vista="facturacion">
+          <i class="material-icons" aria-hidden="true">point_of_sale</i>
+          <span>Facturación</span>
+        </button>
+        <button type="button" class="item-nav-lateral" data-nav-vista="catalogo">
+          <i class="material-icons" aria-hidden="true">inventory_2</i>
+          <span>Inventario y Catálogo</span>
+        </button>
+        <button type="button" class="item-nav-lateral" data-nav-vista="directorio">
+          <i class="material-icons" aria-hidden="true">groups</i>
+          <span>Clientes y Proveedores</span>
+        </button>
+        <button type="button" class="item-nav-lateral" data-nav-vista="opciones">
+          <i class="material-icons" aria-hidden="true">settings</i>
+          <span>Opciones y Configuración</span>
+        </button>
+        
 
-					<!-- Sección 3: Módulos del Mapa del Sitio y Camino al Desarrollo -->
-					<div class="cuadricula-pilares revelar-scroll">
-						<article class="tarjeta-inicio tarjeta-interactiva">
-							<div class="contenido-pilar">
-								<span class="icono-identidad material-icons" aria-hidden="true">inventory_2</span>
-								<span class="etiqueta-inicio">MÓDULO 01 · INVENTARIO</span>
-								<h3 class="titulo-pilar">Productos y Proveedores</h3>
-								<p class="descripcion-inicio">
-									Control centralizado de componentes y equipos electrónicos, pedidos entrantes y directorio de proveedores tecnológicos.
-								</p>
-							</div>
-						</article>
+        <div class="bloque-desplegable-lateral" id="bloque-info-lateral">
+          <button type="button" class="boton-acordeon-lateral" id="btn-acordeon-info" aria-expanded="false">
+            <span class="lado-izq-acordeon">
+              <i class="material-icons" aria-hidden="true">info</i>
+              <span>Información</span>
+            </span>
+            <i class="material-icons flecha-acordeon-lateral" aria-hidden="true">expand_more</i>
+          </button>
+          <div class="submenu-lateral">
+            <a class="enlace-sub-lateral" href="Nosotros.html"><i class="material-icons" aria-hidden="true">groups</i><span>Nosotros (Misión y Visión)</span></a>
+<a class="enlace-sub-lateral" href="Objetivos.html"><i class="material-icons" aria-hidden="true">track_changes</i><span>Objetivos del Proyecto</span></a>
+<a class="enlace-sub-lateral" href="Avances.html"><i class="material-icons" aria-hidden="true">folder_open</i><span>Avances y Documentación</span></a>
+<a class="enlace-sub-lateral" href="Identidad-de-Marca.html"><i class="material-icons" aria-hidden="true">palette</i><span>Identidad de Marca</span></a>
+<a class="enlace-sub-lateral" href="Accesibilidad.html"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad e Inclusión</span></a>
+<a class="enlace-sub-lateral" href="Contacto.html"><i class="material-icons" aria-hidden="true">mail_outline</i><span>Contacto</span></a>
+          </div>
+        </div>
+      </nav>
 
-						<article class="tarjeta-inicio tarjeta-interactiva">
-							<div class="contenido-pilar">
-								<span class="icono-identidad material-icons" aria-hidden="true">receipt_long</span>
-								<span class="etiqueta-inicio">MÓDULO 02 · VENTAS</span>
-								<h3 class="titulo-pilar">Facturación e Histórico</h3>
-								<p class="descripcion-inicio">
-									Emisión ágil de facturas, historial de comprobantes, gestión de clientes mayoristas y consulta de garantías.
-								</p>
-							</div>
-						</article>
+      
+        <div class="pie-sidebar">
+          <button type="button" class="boton-salir-sidebar" id="btn-cerrar-sesion">
+            <i class="material-icons" aria-hidden="true">logout</i>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+        
+    </aside>
 
-						<article class="tarjeta-inicio tarjeta-interactiva">
-							<div class="contenido-pilar">
-								<span class="icono-identidad material-icons" aria-hidden="true">tune</span>
-								<span class="etiqueta-inicio">MÓDULO 03 · GESTIÓN</span>
-								<h3 class="titulo-pilar">Administración y Reportes</h3>
-								<p class="descripcion-inicio">
-									Configuración de impresoras, datos legales de la empresa, roles de seguridad y consolidados financieros.
-								</p>
-							</div>
-						</article>
-					</div>
+    <div class="area-derecha-app">
+      <header class="topbar-pc">
+        <div class="ruta-topbar">
+          <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
+          <span>ElPuntoTech / <strong id="ruta-actual-topbar">Inicio / Bienvenida del Sistema</strong></span>
+        </div>
+        <div class="controles-topbar">
+          <div class="chip-usuario-topbar">
+            <i class="material-icons" aria-hidden="true">account_circle</i>
+            <span id="topbar-usuario-nombre">Invitado Demo</span>
+            <span class="rol-badge-topbar" id="topbar-usuario-rol">PC</span>
+          </div>
+          <button type="button" class="boton-tema" id="boton-tema" title="Cambiar tema" aria-label="Cambiar tema">
+            <i class="material-icons" aria-hidden="true">light_mode</i>
+          </button>
+        </div>
+      </header>
+    
+      <main class="contenido-workspace">
 
-				</div>
-			</section>
-		</main>
+        <!-- VISTA A: BIENVENIDA POST-LOGIN (NOMBRE DEL SISTEMA + SLOGAN + BOTONES DE ACCIÓN) -->
+        <section class="vista-workspace animar-vista" data-vista="bienvenida" id="vista-bienvenida">
+          <div class="tarjeta-bienvenida-hero">
+            <div>
+              <div class="saludo-turno">
+                <i class="material-icons" style="font-size:1.05rem;" aria-hidden="true">verified_user</i>
+                <span id="bienvenida-saludo-rol">Sesión activa · Mostrador 01</span>
+              </div>
 
-		<footer class="pie-pagina">
-			<div class="contenedor-pagina">
-				<div class="distribucion-pie">
-					<div class="marca-pie">
-						<img class="logo-pie" src="img/logo-elpuntotech.svg" alt="Isotipo de ElPuntoTech">
-						<div>
-							<span class="titulo-pie">ElPuntoTech</span>
-						</div>
-					</div>
-					<div class="datos-grupo">
-						<span class="encabezado-pie">Datos del grupo</span>
-						<p class="texto-pie">
-							Asignatura: Proyecto Integrador
-						</p>
-						<span class="etiqueta-integrantes">Equipo responsable</span>
-						<ul class="lista-integrantes">
-							<li>Brayan Urquijo</li>
-							<li>Nicolle Puin</li>
-							<li>Santiago Torres</li>
-							<li>Karen Vanessa</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</footer>
+              <h1 class="titulo-bienvenida-sistema">ElPuntoTech</h1>
+              <p class="slogan-bienvenida-sistema">
+                "Control preciso y tecnología inteligente para tu punto de venta."
+              </p>
+              <p class="descripcion-bienvenida-sistema">
+                Bienvenido al entorno operativo de escritorio. Desde aquí puedes iniciar una nueva venta en mostrador, administrar el inventario de componentes electrónicos o configurar los parámetros del sistema.
+              </p>
 
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-		<script src="js/app.js"></script>
-		<script src="js/ui-enhancements.js"></script>
-	</body>
+              <div class="barra-acciones-bienvenida">
+                <button type="button" class="btn-pos-primario btn-accion-hero-grande" data-nav-vista="facturacion">
+                  <i class="material-icons" aria-hidden="true">point_of_sale</i>
+                  <span>Empieza a facturar</span>
+                </button>
+                <button type="button" class="btn-pos-secundario btn-accion-hero-grande" data-nav-vista="opciones">
+                  <i class="material-icons" aria-hidden="true">settings</i>
+                  <span>Configura el sistema</span>
+                </button>
+                <button type="button" class="btn-pos-secundario btn-accion-hero-grande" data-nav-vista="catalogo">
+                  <i class="material-icons" aria-hidden="true">inventory_2</i>
+                  <span>Ver catálogo</span>
+                </button>
+                <button type="button" class="btn-pos-secundario btn-accion-hero-grande" data-nav-vista="directorio">
+                  <i class="material-icons" aria-hidden="true">groups</i>
+                  <span>Clientes y proveedores</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-visual-bienvenida">
+              <img src="img/logo-elpuntotech.svg" alt="Isotipo oficial ElPuntoTech">
+              <div style="font-weight:700;font-size:1.1rem;color:var(--text-primary);">Módulo Central POS</div>
+              <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:0.25rem;">
+                Inventario · Facturación · Roles
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-accesos-rapidos-pc">
+            <div class="tarjeta-metrica-pc">
+              <span class="etiqueta">Ventas del turno (Demo)</span>
+              <span class="valor" id="metrica-ventas-hoy">$ 0</span>
+            </div>
+            <div class="tarjeta-metrica-pc">
+              <span class="etiqueta">Facturas emitidas</span>
+              <span class="valor" id="metrica-facturas-hoy">0</span>
+            </div>
+            <div class="tarjeta-metrica-pc">
+              <span class="etiqueta">Referencias en catálogo</span>
+              <span class="valor">6 SKU</span>
+            </div>
+            <div class="tarjeta-metrica-pc">
+              <span class="etiqueta">Estado de impresora</span>
+              <span class="valor" style="color:var(--accent);font-size:1.15rem;">POS-80 Lista</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA B: FACTURACIÓN (BASADA EN WIREFRAME IMG18 ARRIBA) -->
+        <section class="vista-workspace animar-vista" data-vista="facturacion" id="vista-facturacion" style="display:none;">
+          <div class="grid-facturacion-pc">
+            <!-- Columna izquierda: Buscador + Productos disponibles -->
+            <div class="panel-pos-caja">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+                <div>
+                  <span class="etiqueta-seccion" style="margin:0;">MOSTRADOR DE VENTAS</span>
+                  <h2 style="margin:0.2rem 0 0;font-size:1.35rem;">Seleccionar Productos</h2>
+                </div>
+                <span class="badge-mono">DETAL / MAYORISTA</span>
+              </div>
+
+              <div class="barra-busqueda-pos">
+                <input type="text" id="buscador-productos-pos" class="input-pos" placeholder="Buscar por nombre, SKU o categoría (ej. ESP32, Multímetro)...">
+              </div>
+
+              <div class="lista-productos-facturacion" id="lista-productos-pos"></div>
+            </div>
+
+            <!-- Columna derecha: Ticket / Comprobante de Factura -->
+            <div class="panel-ticket-factura">
+              <div class="cabecera-ticket">
+                <div>
+                  <span style="font-size:0.75rem;color:var(--text-secondary);display:block;">COMPROBANTE DE VENTA</span>
+                  <strong class="celda-codigo" style="font-size:1.05rem;" id="numero-factura-actual">FAC-2026-0101</strong>
+                </div>
+                <span class="badge-mono">ACTIVA</span>
+              </div>
+
+              <div class="grupo-input-pos" style="margin-bottom:0;">
+                <label for="select-cliente-factura">
+                  <i class="material-icons" aria-hidden="true">person</i>
+                  <span>Cliente</span>
+                </label>
+                <select id="select-cliente-factura" class="input-pos">
+                  <option value="cf">Consumidor Final (222222222222)</option>
+                  <option value="valletech">Ingeniería ValleTech S.A.S. · NIT 901.442.810-3</option>
+                  <option value="mejia">Carlos Andrés Mejía (Mayorista)</option>
+                </select>
+              </div>
+
+              <div class="lista-items-ticket" id="items-ticket-factura"></div>
+
+              <div class="grupo-input-pos" style="margin-bottom:0;">
+                <label for="select-metodo-pago">
+                  <i class="material-icons" aria-hidden="true">payments</i>
+                  <span>Método de pago</span>
+                </label>
+                <select id="select-metodo-pago" class="input-pos">
+                  <option value="efectivo">Efectivo en Caja</option>
+                  <option value="transferencia">Transferencia / Nequi / Bancolombia</option>
+                  <option value="tarjeta">Tarjeta Débito / Crédito</option>
+                </select>
+              </div>
+
+              <div class="caja-total-factura">
+                <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:var(--text-secondary);">
+                  <span>Subtotal:</span>
+                  <span class="celda-codigo" id="factura-subtotal">$ 0</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:var(--text-secondary);">
+                  <span>Descuento aplicado:</span>
+                  <span class="celda-codigo" id="factura-descuento">- $ 0 (0%)</span>
+                </div>
+                <div class="linea-total-grande">
+                  <span>TOTAL</span>
+                  <span id="factura-total">$ 0</span>
+                </div>
+              </div>
+
+              <div class="acciones-inferiores-factura">
+                <button type="button" class="btn-pos-secundario" id="btn-aplicar-descuento" title="Alternar descuento 0% / 10% / 15%">
+                  <i class="material-icons" style="font-size:1.05rem;">percent</i>
+                  <span>Descuento</span>
+                </button>
+                <button type="button" class="btn-pos-secundario" id="btn-imprimir-ticket">
+                  <i class="material-icons" style="font-size:1.05rem;">print</i>
+                  <span>Imprimir</span>
+                </button>
+                <button type="button" class="btn-pos-primario" id="btn-pagar-factura">
+                  <i class="material-icons" style="font-size:1.05rem;">check_circle</i>
+                  <span>Pagar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA C: INVENTARIO Y CATÁLOGO (BASADA EN WIREFRAME IMG10 ABAJO) -->
+        <section class="vista-workspace animar-vista" data-vista="catalogo" id="vista-catalogo" style="display:none;">
+          <div class="grid-catalogo-pc">
+            <!-- Visor izquierdo de detalle del producto seleccionado -->
+            <aside class="visor-producto-detalle">
+              <div class="marco-icono-producto-grande">
+                <i class="material-icons" id="detalle-cat-icono" aria-hidden="true">memory</i>
+              </div>
+              <span class="badge-mono" id="detalle-cat-sku">SKU-EL-101</span>
+              <h2 style="margin:0.75rem 0 0.35rem;font-size:1.3rem;" id="detalle-cat-nombre">Kit Desarrollo ESP32 Wi-Fi + BT</h2>
+              <div style="font-size:0.85rem;color:var(--accent);font-weight:600;margin-bottom:0.75rem;" id="detalle-cat-categoria">Microcontroladores</div>
+              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.55;margin:0 0 1rem;" id="detalle-cat-desc">
+                Placa dual-core con módulo inalámbrico integrado y cable USB de programación.
+              </p>
+              <div style="padding:0.85rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;margin-bottom:1rem;">
+                <div style="font-size:0.76rem;color:var(--text-secondary);">PRECIO UNITARIO</div>
+                <div class="celda-codigo" style="font-size:1.45rem;color:var(--accent);margin-top:0.2rem;" id="detalle-cat-precio">$ 42.000</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.35rem;" id="detalle-cat-stock">28 unidades disponibles</div>
+              </div>
+              <button type="button" class="btn-pos-primario" style="width:100%;" data-nav-vista="facturacion">
+                <i class="material-icons" style="font-size:1.05rem;">point_of_sale</i>
+                <span>Ir a Facturar Producto</span>
+              </button>
+            </aside>
+
+            <!-- Tabla derecha de productos destacados / inventario -->
+            <div class="panel-pos-caja">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">
+                <div>
+                  <span class="etiqueta-seccion" style="margin:0;">CATÁLOGO ELECTRÓNICO</span>
+                  <h2 style="margin:0.2rem 0 0;font-size:1.35rem;">Productos Destacados e Inventario</h2>
+                </div>
+                <input type="text" id="buscador-catalogo-pc" class="input-pos" style="max-width:290px;" placeholder="Filtrar catálogo...">
+              </div>
+
+              <table class="tabla-pos" aria-label="Tabla de inventario y productos">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Disponibilidad</th>
+                    <th>Precio</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-productos-catalogo"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA D: CLIENTES Y PROVEEDORES (BASADA EN WIREFRAME IMG18 ABAJO) -->
+        <section class="vista-workspace animar-vista" data-vista="directorio" id="vista-directorio" style="display:none;">
+          <div class="grid-directorio-pc">
+            <div class="panel-pos-caja">
+              <div class="barra-superior-directorio">
+                <div>
+                  <span class="etiqueta-seccion" style="margin:0;">DIRECTORIO COMERCIAL</span>
+                  <h2 style="margin:0.2rem 0 0;font-size:1.35rem;">Clientes y Proveedores</h2>
+                </div>
+                <div class="tabs-tipo-directorio">
+                  <button type="button" class="btn-pos-primario btn-pos-sm" data-filtro-dir="todos">Todos</button>
+                  <button type="button" class="btn-pos-secundario btn-pos-sm" data-filtro-dir="cliente">Clientes</button>
+                  <button type="button" class="btn-pos-secundario btn-pos-sm" data-filtro-dir="proveedor">Proveedores</button>
+                  <button type="button" class="btn-pos-primario btn-pos-sm" id="btn-nuevo-directorio">
+                    <i class="material-icons" style="font-size:1rem;">add</i>Crear nuevo
+                  </button>
+                </div>
+              </div>
+
+              <div class="lista-entidades-pc" id="lista-directorio-pc"></div>
+            </div>
+
+            <!-- Formulario lateral de edición / creación (Wireframe img18 abajo derecha) -->
+            <div class="panel-pos-caja">
+              <span class="etiqueta-seccion" style="margin:0;">FICHA DE REGISTRO</span>
+              <h2 style="margin:0.2rem 0 1rem;font-size:1.25rem;" id="titulo-form-entidad">Crear Nuevo Registro</h2>
+
+              <form id="form-directorio-pc">
+                <div class="grupo-input-pos">
+                  <label for="ent-tipo">Tipo de registro</label>
+                  <select id="ent-tipo" class="input-pos">
+                    <option value="cliente">Cliente (Detal / Mayorista)</option>
+                    <option value="proveedor">Proveedor Tecnológico</option>
+                  </select>
+                </div>
+
+                <div class="grupo-input-pos">
+                  <label for="ent-nombre">Nombre o Razón Social *</label>
+                  <input type="text" id="ent-nombre" class="input-pos" placeholder="Ej. Circuitos del Valle S.A.S.">
+                </div>
+
+                <div class="grupo-input-pos">
+                  <label for="ent-documento">NIT o Cédula</label>
+                  <input type="text" id="ent-documento" class="input-pos" placeholder="Ej. NIT 901.234.567-8">
+                </div>
+
+                <div class="grupo-input-pos">
+                  <label for="ent-direccion">Dirección</label>
+                  <input type="text" id="ent-direccion" class="input-pos" placeholder="Ej. Cra. 25 # 26-10, Tuluá">
+                </div>
+
+                <div class="grupo-input-pos">
+                  <label for="ent-contacto">Correo / Teléfono</label>
+                  <input type="text" id="ent-contacto" class="input-pos" placeholder="contacto@empresa.co · 300 000 0000">
+                </div>
+
+                <div style="display:flex;gap:0.75rem;margin-top:1.25rem;">
+                  <button type="button" class="btn-pos-secundario" id="btn-descartar-entidad" style="flex:1;">
+                    <i class="material-icons" style="font-size:1.05rem;">undo</i>Descartar
+                  </button>
+                  <button type="submit" class="btn-pos-primario" style="flex:1;">
+                    <i class="material-icons" style="font-size:1.05rem;">save</i>Guardar
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA E: OPCIONES Y CONFIGURACIÓN (BASADA EN WIREFRAME IMG26 ARRIBA) -->
+        <section class="vista-workspace animar-vista" data-vista="opciones" id="vista-opciones" style="display:none;">
+          <div style="margin-bottom:1.25rem;">
+            <span class="etiqueta-seccion" style="margin:0;">ADMINISTRACIÓN DEL SISTEMA</span>
+            <h1 style="margin:0.2rem 0 0;font-size:1.75rem;">Opciones y Configuración</h1>
+          </div>
+
+          <div class="grid-opciones-pc">
+            <button type="button" class="tarjeta-opcion-pc activa" data-opcion-panel="dian">
+              <div class="icono-opcion-pc"><i class="material-icons">receipt_long</i></div>
+              <div>
+                <strong style="display:block;font-size:1.05rem;color:var(--text-primary);">Ajustes y Conciliación Financiera (DIAN)</strong>
+                <span style="font-size:0.86rem;color:var(--text-secondary);">Datos legales de empresa, NIT, resolución de facturación e impresoras.</span>
+              </div>
+            </button>
+
+            <button type="button" class="tarjeta-opcion-pc" data-opcion-panel="roles">
+              <div class="icono-opcion-pc"><i class="material-icons">admin_panel_settings</i></div>
+              <div>
+                <strong style="display:block;font-size:1.05rem;color:var(--text-primary);">Ajuste de Roles y Perfiles</strong>
+                <span style="font-size:0.86rem;color:var(--text-secondary);">Permisos de acceso para Empleado de Caja, Administrador y Gerente.</span>
+              </div>
+            </button>
+
+            <button type="button" class="tarjeta-opcion-pc" data-opcion-panel="perfil">
+              <div class="icono-opcion-pc"><i class="material-icons">manage_accounts</i></div>
+              <div>
+                <strong style="display:block;font-size:1.05rem;color:var(--text-primary);">Editar Perfil de Usuario</strong>
+                <span style="font-size:0.86rem;color:var(--text-secondary);">Credenciales del colaborador activo y seguridad de acceso.</span>
+              </div>
+            </button>
+
+            <button type="button" class="tarjeta-opcion-pc" data-opcion-panel="analisis">
+              <div class="icono-opcion-pc"><i class="material-icons">analytics</i></div>
+              <div>
+                <strong style="display:block;font-size:1.05rem;color:var(--text-primary);">Ajustes de Análisis y Reportes</strong>
+                <span style="font-size:0.86rem;color:var(--text-secondary);">Consolidados periódicos de ventas, ingresos e histórico de comprobantes.</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Subpanel 1: DIAN y Empresa -->
+          <div class="tarjeta-seccion subpanel-opcion-pc" id="subpanel-dian">
+            <h3 style="margin:0 0 1rem;">Datos Empresariales y Resolución DIAN</h3>
+            <form id="form-config-dian" class="grid-dos-columnas" style="margin-bottom:0;">
+              <div class="grupo-input-pos">
+                <label for="cfg-razon">Razón Social</label>
+                <input type="text" id="cfg-razon" class="input-pos" value="ElPuntoTech Electrónica S.A.S.">
+              </div>
+              <div class="grupo-input-pos">
+                <label for="cfg-nit">NIT Empresarial</label>
+                <input type="text" id="cfg-nit" class="input-pos" value="901.845.320-1">
+              </div>
+              <div class="grupo-input-pos">
+                <label for="cfg-dir">Dirección Punto de Venta</label>
+                <input type="text" id="cfg-dir" class="input-pos" value="Calle 26 # 24-18, Tuluá, Valle del Cauca">
+              </div>
+              <div class="grupo-input-pos">
+                <label for="cfg-impresora">Impresora Principal de Mostrador</label>
+                <select id="cfg-impresora" class="input-pos">
+                  <option>Térmica POS-80mm USB (Mostrador 01)</option>
+                  <option>Impresora Almacén / Despacho</option>
+                </select>
+              </div>
+              <div style="grid-column:1 / -1;">
+                <button type="submit" class="btn-pos-primario">
+                  <i class="material-icons" style="font-size:1.05rem;">save</i>Guardar Configuración
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Subpanel 2: Roles -->
+          <div class="tarjeta-seccion subpanel-opcion-pc" id="subpanel-roles" style="display:none;">
+            <h3 style="margin:0 0 1rem;">Matriz de Roles y Permisos del Sistema</h3>
+            <table class="tabla-pos">
+              <thead>
+                <tr>
+                  <th>Rol</th>
+                  <th>Facturación</th>
+                  <th>Inventario</th>
+                  <th>Clientes / Proveedores</th>
+                  <th>Reportes y DIAN</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Empleado de Caja</strong></td>
+                  <td>Permitido</td>
+                  <td>Solo consulta</td>
+                  <td>Registro de clientes</td>
+                  <td>Restringido</td>
+                </tr>
+                <tr>
+                  <td><strong>Administrador</strong></td>
+                  <td>Permitido</td>
+                  <td>Control total</td>
+                  <td>Control total</td>
+                  <td>Auditoría ventas</td>
+                </tr>
+                <tr>
+                  <td><strong>Gerente General</strong></td>
+                  <td>Permitido</td>
+                  <td>Control total</td>
+                  <td>Control total</td>
+                  <td>Control total</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Subpanel 3: Perfil -->
+          <div class="tarjeta-seccion subpanel-opcion-pc" id="subpanel-perfil" style="display:none;">
+            <h3 style="margin:0 0 0.75rem;">Perfil de Sesión Actual</h3>
+            <p class="texto-seccion">
+              Estás operando en modo demostración con sesión almacenada localmente. Puedes cambiar de perfil en cualquier momento usando el botón <strong>Cerrar sesión</strong> en la parte inferior de la barra lateral.
+            </p>
+          </div>
+
+          <!-- Subpanel 4: Análisis -->
+          <div class="tarjeta-seccion subpanel-opcion-pc" id="subpanel-analisis" style="display:none;">
+            <h3 style="margin:0 0 0.75rem;">Parámetros de Reportes Comerciales</h3>
+            <p class="texto-seccion">
+              Los reportes consolidan automáticamente las facturas emitidas por mostrador, permitiendo filtrar por rango diario, mensual o anual y detectar novedades de caja.
+            </p>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="pie-workspace">
+        <div>
+          <strong>ElPuntoTech</strong> · Proyecto Integrador · Universidad del Valle – Sede Tuluá
+        </div>
+        <div>
+          Equipo: Brayan Urquijo · Nicolle Puin · Santiago Torres · Karen Vanessa
+        </div>
+      </footer>
+    </div>
+
+  </div>
+  <script src="js/app.js"></script>
+</body>
 </html>
