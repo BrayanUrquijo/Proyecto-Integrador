@@ -28,7 +28,7 @@
     </header>
 
     <div class="contenedor-login-grid animar-vista">
-      <!-- Tarjeta izquierda: Formulario de Login (fiel al wireframe img10.jpg arriba) -->
+      <!-- Tarjeta izquierda: Formulario de Login -->
       <div class="tarjeta-login-box">
         <div class="cabecera-logo-login">
           <img src="img/logo-elpuntotech.svg" alt="Logo ElPuntoTech">
@@ -157,7 +157,6 @@
       </a>
 
       <nav class="nav-lateral">
-        
         <span class="grupo-etiqueta-sidebar">Sistema POS</span>
         <button type="button" class="item-nav-lateral activo" data-nav-vista="bienvenida">
           <i class="material-icons" aria-hidden="true">home</i>
@@ -179,7 +178,6 @@
           <i class="material-icons" aria-hidden="true">settings</i>
           <span>Opciones y Configuración</span>
         </button>
-        
 
         <div class="bloque-desplegable-lateral" id="bloque-info-lateral">
           <button type="button" class="boton-acordeon-lateral" id="btn-acordeon-info" aria-expanded="false">
@@ -191,23 +189,21 @@
           </button>
           <div class="submenu-lateral">
             <a class="enlace-sub-lateral" href="Nosotros.html"><i class="material-icons" aria-hidden="true">groups</i><span>Nosotros (Misión y Visión)</span></a>
-<a class="enlace-sub-lateral" href="Objetivos.html"><i class="material-icons" aria-hidden="true">track_changes</i><span>Objetivos del Proyecto</span></a>
-<a class="enlace-sub-lateral" href="Avances.html"><i class="material-icons" aria-hidden="true">folder_open</i><span>Avances y Documentación</span></a>
-<a class="enlace-sub-lateral" href="Identidad-de-Marca.html"><i class="material-icons" aria-hidden="true">palette</i><span>Identidad de Marca</span></a>
-<a class="enlace-sub-lateral" href="Accesibilidad.html"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad e Inclusión</span></a>
-<a class="enlace-sub-lateral" href="Contacto.html"><i class="material-icons" aria-hidden="true">mail_outline</i><span>Contacto</span></a>
+            <a class="enlace-sub-lateral" href="Objetivos.html"><i class="material-icons" aria-hidden="true">track_changes</i><span>Objetivos del Proyecto</span></a>
+            <a class="enlace-sub-lateral" href="Avances.html"><i class="material-icons" aria-hidden="true">folder_open</i><span>Avances y Documentación</span></a>
+            <a class="enlace-sub-lateral" href="Identidad-de-Marca.html"><i class="material-icons" aria-hidden="true">palette</i><span>Identidad de Marca</span></a>
+            <a class="enlace-sub-lateral" href="Accesibilidad.html"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad e Inclusión</span></a>
+            <a class="enlace-sub-lateral" href="Contacto.html"><i class="material-icons" aria-hidden="true">mail_outline</i><span>Contacto</span></a>
           </div>
         </div>
       </nav>
 
-      
-        <div class="pie-sidebar">
-          <button type="button" class="boton-salir-sidebar" id="btn-cerrar-sesion">
-            <i class="material-icons" aria-hidden="true">logout</i>
-            <span>Cerrar sesión</span>
-          </button>
-        </div>
-        
+      <div class="pie-sidebar">
+        <button type="button" class="boton-salir-sidebar" id="btn-cerrar-sesion">
+          <i class="material-icons" aria-hidden="true">logout</i>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
     </aside>
 
     <div class="area-derecha-app">
@@ -227,10 +223,10 @@
           </button>
         </div>
       </header>
-    
+
       <main class="contenido-workspace">
 
-        <!-- VISTA A: BIENVENIDA POST-LOGIN (NOMBRE DEL SISTEMA + SLOGAN + BOTONES DE ACCIÓN) -->
+        <!-- VISTA A: BIENVENIDA POST-LOGIN -->
         <section class="vista-workspace animar-vista" data-vista="bienvenida" id="vista-bienvenida">
           <div class="tarjeta-bienvenida-hero">
             <div>
@@ -287,7 +283,7 @@
             </div>
             <div class="tarjeta-metrica-pc">
               <span class="etiqueta">Referencias en catálogo</span>
-              <span class="valor">6 SKU</span>
+              <span class="valor" id="metrica-referencias-catalogo">6 SKU</span>
             </div>
             <div class="tarjeta-metrica-pc">
               <span class="etiqueta">Estado de impresora</span>
@@ -296,7 +292,7 @@
           </div>
         </section>
 
-        <!-- VISTA B: FACTURACIÓN (BASADA EN WIREFRAME IMG18 ARRIBA) -->
+        <!-- VISTA B: FACTURACIÓN -->
         <section class="vista-workspace animar-vista" data-vista="facturacion" id="vista-facturacion" style="display:none;">
           <div class="grid-facturacion-pc">
             <!-- Columna izquierda: Buscador + Productos disponibles -->
@@ -385,58 +381,157 @@
           </div>
         </section>
 
-        <!-- VISTA C: INVENTARIO Y CATÁLOGO (BASADA EN WIREFRAME IMG10 ABAJO) -->
+        <!-- VISTA C: INVENTARIO Y CATÁLOGO (CRUD COMPLETO) -->
         <section class="vista-workspace animar-vista" data-vista="catalogo" id="vista-catalogo" style="display:none;">
           <div class="grid-catalogo-pc">
-            <!-- Visor izquierdo de detalle del producto seleccionado -->
-            <aside class="visor-producto-detalle">
-              <div class="marco-icono-producto-grande">
-                <i class="material-icons" id="detalle-cat-icono" aria-hidden="true">memory</i>
-              </div>
-              <span class="badge-mono" id="detalle-cat-sku">SKU-EL-101</span>
-              <h2 style="margin:0.75rem 0 0.35rem;font-size:1.3rem;" id="detalle-cat-nombre">Kit Desarrollo ESP32 Wi-Fi + BT</h2>
-              <div style="font-size:0.85rem;color:var(--accent);font-weight:600;margin-bottom:0.75rem;" id="detalle-cat-categoria">Microcontroladores</div>
-              <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.55;margin:0 0 1rem;" id="detalle-cat-desc">
-                Placa dual-core con módulo inalámbrico integrado y cable USB de programación.
-              </p>
-              <div style="padding:0.85rem;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;margin-bottom:1rem;">
-                <div style="font-size:0.76rem;color:var(--text-secondary);">PRECIO UNITARIO</div>
-                <div class="celda-codigo" style="font-size:1.45rem;color:var(--accent);margin-top:0.2rem;" id="detalle-cat-precio">$ 42.000</div>
-                <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.35rem;" id="detalle-cat-stock">28 unidades disponibles</div>
-              </div>
-              <button type="button" class="btn-pos-primario" style="width:100%;" data-nav-vista="facturacion">
-                <i class="material-icons" style="font-size:1.05rem;">point_of_sale</i>
-                <span>Ir a Facturar Producto</span>
-              </button>
-            </aside>
 
-            <!-- Tabla derecha de productos destacados / inventario -->
-            <div class="panel-pos-caja">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">
-                <div>
-                  <span class="etiqueta-seccion" style="margin:0;">CATÁLOGO ELECTRÓNICO</span>
-                  <h2 style="margin:0.2rem 0 0;font-size:1.35rem;">Productos Destacados e Inventario</h2>
+            <!-- Columna izquierda: Vista previa + Tabla CRUD de Inventario -->
+            <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+              <!-- Tarjeta de Vista Previa del Producto Seleccionado -->
+              <aside class="tarjeta-preview-catalogo" id="panel-preview-catalogo">
+                <div class="marco-icono-producto-preview">
+                  <i class="material-icons" id="detalle-cat-icono" aria-hidden="true">memory</i>
                 </div>
-                <input type="text" id="buscador-catalogo-pc" class="input-pos" style="max-width:290px;" placeholder="Filtrar catálogo...">
+
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+                    <span class="badge-mono" id="detalle-cat-sku">SKU-EL-101</span>
+                    <span style="font-size:0.82rem;color:var(--accent);font-weight:600;" id="detalle-cat-categoria">Microcontroladores</span>
+                    <span class="badge-mono" id="detalle-cat-stock">28 und. disponibles</span>
+                  </div>
+                  <h2 style="margin:0 0 0.3rem;font-size:1.25rem;" id="detalle-cat-nombre">Kit Desarrollo ESP32 Wi-Fi + BT</h2>
+                  <p style="font-size:0.86rem;color:var(--text-secondary);line-height:1.5;margin:0;" id="detalle-cat-desc">
+                    Placa dual-core con módulo inalámbrico integrado y cable USB de programación.
+                  </p>
+                </div>
+
+                <div class="lado-der-preview-catalogo">
+                  <div style="text-align:right;">
+                    <span style="display:block;font-size:0.72rem;color:var(--text-secondary);">PRECIO UNITARIO</span>
+                    <strong class="celda-codigo" style="font-size:1.35rem;color:var(--accent);" id="detalle-cat-precio">$ 42.000</strong>
+                  </div>
+                  <div style="display:flex;gap:0.5rem;">
+                    <button type="button" class="btn-pos-secundario btn-pos-sm" id="btn-editar-preview-cat">
+                      <i class="material-icons" style="font-size:1rem;">edit</i>
+                      <span>Editar</span>
+                    </button>
+                    <button type="button" class="btn-pos-primario btn-pos-sm" data-nav-vista="facturacion">
+                      <i class="material-icons" style="font-size:1rem;">point_of_sale</i>
+                      <span>Facturar</span>
+                    </button>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Tabla de Productos e Inventario -->
+              <div class="panel-pos-caja">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+                  <div>
+                    <span class="etiqueta-seccion" style="margin:0;">CATÁLOGO ELECTRÓNICO</span>
+                    <h2 style="margin:0.2rem 0 0;font-size:1.35rem;">Inventario de Productos</h2>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+                    <input type="text" id="buscador-catalogo-pc" class="input-pos" style="width:230px;" placeholder="Buscar SKU, nombre o categoría...">
+                    <button type="button" class="btn-pos-primario btn-pos-sm" id="btn-nuevo-producto">
+                      <i class="material-icons" style="font-size:1rem;">add</i>
+                      <span>Nuevo producto</span>
+                    </button>
+                  </div>
+                </div>
+
+                <table class="tabla-pos" aria-label="Tabla de inventario y productos">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Producto</th>
+                      <th>Categoría</th>
+                      <th>Stock</th>
+                      <th>Precio</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-productos-catalogo"></tbody>
+                </table>
               </div>
 
-              <table class="tabla-pos" aria-label="Tabla de inventario y productos">
-                <thead>
-                  <tr>
-                    <th>SKU</th>
-                    <th>Producto</th>
-                    <th>Categoría</th>
-                    <th>Disponibilidad</th>
-                    <th>Precio</th>
-                  </tr>
-                </thead>
-                <tbody id="tabla-productos-catalogo"></tbody>
-              </table>
             </div>
+
+            <!-- Columna derecha: Formulario Crear / Editar Producto -->
+            <div class="panel-pos-caja">
+              <span class="etiqueta-seccion" style="margin:0;">GESTIÓN DE INVENTARIO</span>
+              <h2 style="margin:0.2rem 0 1rem;font-size:1.25rem;" id="titulo-form-producto">Crear Nuevo Producto</h2>
+
+              <form id="form-producto-pc" novalidate>
+                <div class="grupo-input-pos">
+                  <label for="prod-sku">Código SKU *</label>
+                  <input type="text" id="prod-sku" class="input-pos celda-codigo" placeholder="Ej. SKU-EL-701">
+                </div>
+
+                <div class="grupo-input-pos">
+                  <label for="prod-nombre">Nombre del producto *</label>
+                  <input type="text" id="prod-nombre" class="input-pos" placeholder="Ej. Sensor Ultrasónico HC-SR04">
+                </div>
+
+                <div class="grid-dos-columnas" style="gap:0.75rem;margin-bottom:0;">
+                  <div class="grupo-input-pos">
+                    <label for="prod-categoria">Categoría</label>
+                    <select id="prod-categoria" class="input-pos">
+                      <option value="Microcontroladores">Microcontroladores</option>
+                      <option value="Instrumentación">Instrumentación</option>
+                      <option value="Herramientas">Herramientas</option>
+                      <option value="Laboratorio">Laboratorio</option>
+                      <option value="Prototipado">Prototipado</option>
+                      <option value="Sensores y Módulos">Sensores y Módulos</option>
+                    </select>
+                  </div>
+
+                  <div class="grupo-input-pos">
+                    <label for="prod-icono">Ícono visual</label>
+                    <select id="prod-icono" class="input-pos">
+                      <option value="memory">Chip / Microcontrolador</option>
+                      <option value="developer_board">Placa / Prototipado</option>
+                      <option value="sensors">Sensor / Módulo</option>
+                      <option value="speed">Multímetro / Medición</option>
+                      <option value="show_chart">Osciloscopio / Señal</option>
+                      <option value="electrical_services">Fuente / Energía</option>
+                      <option value="precision_manufacturing">Soldadura / Herramienta</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid-dos-columnas" style="gap:0.75rem;margin-bottom:0;">
+                  <div class="grupo-input-pos">
+                    <label for="prod-precio">Precio unitario (COP) *</label>
+                    <input type="number" id="prod-precio" class="input-pos" min="100" step="100" placeholder="Ej. 25000">
+                  </div>
+
+                  <div class="grupo-input-pos">
+                    <label for="prod-stock">Stock disponible *</label>
+                    <input type="number" id="prod-stock" class="input-pos" min="0" step="1" placeholder="Ej. 15">
+                  </div>
+                </div>
+
+                <div class="grupo-input-pos">
+                  <label for="prod-descripcion">Descripción técnica</label>
+                  <textarea id="prod-descripcion" class="input-pos" style="height:84px;padding-top:0.65rem;resize:vertical;" placeholder="Especificaciones principales del componente o equipo..."></textarea>
+                </div>
+
+                <div style="display:flex;gap:0.75rem;margin-top:1.15rem;">
+                  <button type="button" class="btn-pos-secundario" id="btn-descartar-producto" style="flex:1;">
+                    <i class="material-icons" style="font-size:1.05rem;">undo</i>Descartar
+                  </button>
+                  <button type="submit" class="btn-pos-primario" style="flex:1;">
+                    <i class="material-icons" style="font-size:1.05rem;">save</i>Guardar
+                  </button>
+                </div>
+              </form>
+            </div>
+
           </div>
         </section>
 
-        <!-- VISTA D: CLIENTES Y PROVEEDORES (BASADA EN WIREFRAME IMG18 ABAJO) -->
+        <!-- VISTA D: CLIENTES Y PROVEEDORES -->
         <section class="vista-workspace animar-vista" data-vista="directorio" id="vista-directorio" style="display:none;">
           <div class="grid-directorio-pc">
             <div class="panel-pos-caja">
@@ -458,7 +553,7 @@
               <div class="lista-entidades-pc" id="lista-directorio-pc"></div>
             </div>
 
-            <!-- Formulario lateral de edición / creación (Wireframe img18 abajo derecha) -->
+            <!-- Formulario lateral de edición / creación -->
             <div class="panel-pos-caja">
               <span class="etiqueta-seccion" style="margin:0;">FICHA DE REGISTRO</span>
               <h2 style="margin:0.2rem 0 1rem;font-size:1.25rem;" id="titulo-form-entidad">Crear Nuevo Registro</h2>
@@ -505,7 +600,7 @@
           </div>
         </section>
 
-        <!-- VISTA E: OPCIONES Y CONFIGURACIÓN (BASADA EN WIREFRAME IMG26 ARRIBA) -->
+        <!-- VISTA E: OPCIONES Y CONFIGURACIÓN -->
         <section class="vista-workspace animar-vista" data-vista="opciones" id="vista-opciones" style="display:none;">
           <div style="margin-bottom:1.25rem;">
             <span class="etiqueta-seccion" style="margin:0;">ADMINISTRACIÓN DEL SISTEMA</span>

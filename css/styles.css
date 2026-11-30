@@ -353,7 +353,6 @@ html.dark .logo-sidebar {
   display: none !important;
 }
 
-/* Barra Lateral (Fiel a wireframes img18 / img26) */
 .barra-lateral {
   position: fixed;
   top: 0;
@@ -468,7 +467,7 @@ html.dark .logo-sidebar {
   color: var(--accent);
 }
 
-/* Desplegable lateral "Información" (Acordeón dentro del Sidebar) */
+/* Desplegable lateral "Información" */
 .bloque-desplegable-lateral {
   margin-top: 0.35rem;
   border-top: 1px solid var(--border-subtle);
@@ -583,7 +582,7 @@ html.dark .logo-sidebar {
   color: #ef4444;
 }
 
-/* Zona derecha: Topbar limpia (sin desplegables) + Contenido principal */
+/* Zona derecha: Topbar limpia + Contenido principal */
 .area-derecha-app {
   margin-left: var(--sidebar-width);
   flex: 1;
@@ -860,7 +859,7 @@ html.dark .tarjeta-bienvenida-hero {
 }
 
 /* =========================================================
-   VISTA 2: FACTURACIÓN POS (BASADA EN WIREFRAME IMG18 ARRIBA)
+   VISTA 2: FACTURACIÓN POS
    ========================================================= */
 
 .grid-facturacion-pc {
@@ -1016,42 +1015,67 @@ html.dark .tarjeta-bienvenida-hero {
 }
 
 /* =========================================================
-   VISTA 3: CATÁLOGO / VISTA PREVIA DE PRODUCTO (IMG10 ABAJO)
+   VISTA 3: CATÁLOGO E INVENTARIO CRUD
    ========================================================= */
 
 .grid-catalogo-pc {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 1.45fr 370px;
   gap: 1.5rem;
   align-items: start;
 }
 
-.visor-producto-detalle {
+.tarjeta-preview-catalogo {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  padding: 1.5rem;
-  text-align: center;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.marco-icono-producto-grande {
-  height: 190px;
-  border-radius: 8px;
+.marco-icono-producto-preview {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 auto;
+  border-radius: 10px;
   background-color: var(--bg-input);
   border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.15rem;
 }
 
-.marco-icono-producto-grande i.material-icons {
-  font-size: 4.5rem;
+.marco-icono-producto-preview i.material-icons {
+  font-size: 2.6rem;
   color: var(--accent);
 }
 
+.lado-der-preview-catalogo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  flex: 0 0 auto;
+}
+
+.acciones-tabla-catalogo {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.fila-catalogo-seleccionada {
+  background-color: rgba(56, 189, 248, 0.09);
+}
+
+.stock-bajo-texto {
+  color: #ef4444;
+  font-weight: 700;
+}
+
 /* =========================================================
-   VISTA 4: CLIENTES Y PROVEEDORES (IMG18 ABAJO)
+   VISTA 4: CLIENTES Y PROVEEDORES
    ========================================================= */
 
 .grid-directorio-pc {
@@ -1111,7 +1135,7 @@ html.dark .tarjeta-bienvenida-hero {
 }
 
 /* =========================================================
-   VISTA 5: OPCIONES Y CONFIGURACIÓN (IMG26 ARRIBA)
+   VISTA 5: OPCIONES Y CONFIGURACIÓN
    ========================================================= */
 
 .grid-opciones-pc {
@@ -1300,7 +1324,7 @@ html.dark .tarjeta-bienvenida-hero {
   color: var(--text-secondary);
 }
 
-/* Toast flotante propio (sin depender de librerías externas) */
+/* Toast flotante propio */
 .toast-flotante-pos {
   position: fixed;
   bottom: 1.5rem;
