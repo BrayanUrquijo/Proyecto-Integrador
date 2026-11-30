@@ -78,29 +78,29 @@
     });
 
     // 4. Visor PDF en Avances.html
-document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
-  boton.addEventListener('click', function () {
-    const visor = document.getElementById(boton.getAttribute('aria-controls'));
-    if (!visor) return;
-    const iframe = visor.querySelector('.visor-pdf-frame');
-    const estabaAbierto = boton.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        const visor = document.getElementById(boton.getAttribute('aria-controls'));
+        if (!visor) return;
+        const iframe = visor.querySelector('.visor-pdf-frame');
+        const estabaAbierto = boton.getAttribute('aria-expanded') === 'true';
 
-    if (!estabaAbierto && iframe && !iframe.getAttribute('src')) {
-      iframe.setAttribute('src', iframe.dataset.src);
-    }
+        if (!estabaAbierto && iframe && !iframe.getAttribute('src')) {
+          iframe.setAttribute('src', iframe.dataset.src);
+        }
 
-    visor.hidden = estabaAbierto;
-    boton.setAttribute('aria-expanded', String(!estabaAbierto));
-    const icono = boton.querySelector('i.material-icons');
-    const texto = boton.querySelector('.texto-boton');
-    if (icono) icono.textContent = estabaAbierto ? 'visibility' : 'visibility_off';
-    if (texto) texto.textContent = estabaAbierto ? 'Mostrar documento' : 'Ocultar documento';
-    mostrarNotificacion(
-      (estabaAbierto ? 'Ocultando ' : 'Mostrando ') + (boton.dataset.documento || 'documento'),
-      'description'
-    );
-  });
-});
+        visor.hidden = estabaAbierto;
+        boton.setAttribute('aria-expanded', String(!estabaAbierto));
+        const icono = boton.querySelector('i.material-icons');
+        const texto = boton.querySelector('.texto-boton');
+        if (icono) icono.textContent = estabaAbierto ? 'visibility' : 'visibility_off';
+        if (texto) texto.textContent = estabaAbierto ? 'Mostrar documento' : 'Ocultar documento';
+        mostrarNotificacion(
+          (estabaAbierto ? 'Ocultando ' : 'Mostrando ') + (boton.dataset.documento || 'documento'),
+          'description'
+        );
+      });
+    });
 
     // 5. Formulario de Contacto (Contacto.html)
     const formContacto = document.getElementById('formulario-contacto');
@@ -454,7 +454,7 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
       });
     }
 
-    // --- MÓDULO FACTURACIÓN (Wireframe img18 arriba) ---
+    // --- MÓDULO FACTURACIÓN ---
     function renderizarProductosFacturacion(filtro) {
       const contenedor = document.getElementById('lista-productos-pos');
       if (!contenedor) return;
@@ -520,6 +520,10 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
           return;
         }
       } else {
+        if (prod.stock <= 0) {
+          mostrarNotificacion('Producto sin existencias en inventario', 'warning');
+          return;
+        }
         carritoFactura.push({
           id: prod.id,
           nombre: prod.nombre,
@@ -671,13 +675,35 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
         if (mFacturas) mFacturas.textContent = String(facturasHoyCount);
 
         renderizarProductosFacturacion(inputBuscarPos ? inputBuscarPos.value : '');
-        renderizarCatalogo('');
+        renderizarCatalogo(inputBuscarCat ? inputBuscarCat.value : '');
         renderizarTicketFactura();
         mostrarNotificacion('¡Factura emitida con éxito por ' + formatoCOP(total) + '!', 'receipt_long');
       });
     }
 
-    // --- MÓDULO CATÁLOGO / VISTA PREVIA DE PRODUCTOS (Wireframe img10 abajo) ---
+    // --- MÓDULO CATÁLOGO E INVENTARIO (CRUD COMPLETO) ---
+    let productoSeleccionadoSku = productos.length > 0 ? productos[0].id : null;
+    let productoEditandoSku = null;
+
+    function actualizarMetricasCatalogo() {
+      const metricaSku = document.getElementById('metrica-referencias-catalogo');
+      if (metricaSku) {
+        metricaSku.textContent = productos.length + ' SKU';
+      }
+    }
+
+    function generarSiguienteSku() {
+      let maxNum = 100;
+      productos.forEach(function (p) {
+        const match = p.id.match(/(\d+)$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num > maxNum) maxNum = num;
+        }
+      });
+      return 'SKU-EL-' + (maxNum + 1);
+    }
+
     function seleccionarDetalleCatalogo(prod) {
       const iconoEl = document.getElementById('detalle-cat-icono');
       const nombreEl = document.getElementById('detalle-cat-nombre');
@@ -687,13 +713,54 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
       const descEl = document.getElementById('detalle-cat-desc');
       const stockEl = document.getElementById('detalle-cat-stock');
 
+      if (!prod) {
+        productoSeleccionadoSku = null;
+        if (iconoEl) iconoEl.textContent = 'inventory_2';
+        if (skuEl) skuEl.textContent = 'SIN SKU';
+        if (catEl) catEl.textContent = 'Catálogo vacío';
+        if (nombreEl) nombreEl.textContent = 'No hay productos registrados';
+        if (descEl) descEl.textContent = 'Usa el formulario de la derecha para registrar un producto en inventario.';
+        if (precioEl) precioEl.textContent = '$ 0';
+        if (stockEl) stockEl.textContent = '0 und. disponibles';
+        return;
+      }
+
+      productoSeleccionadoSku = prod.id;
       if (iconoEl) iconoEl.textContent = prod.icono;
       if (nombreEl) nombreEl.textContent = prod.nombre;
       if (catEl) catEl.textContent = prod.categoria;
       if (skuEl) skuEl.textContent = prod.id;
       if (precioEl) precioEl.textContent = formatoCOP(prod.precio);
       if (descEl) descEl.textContent = prod.descripcion;
-      if (stockEl) stockEl.textContent = prod.stock + ' unidades disponibles';
+      if (stockEl) {
+        stockEl.textContent =
+          prod.stock + (prod.stock === 1 ? ' und. disponible' : ' und. disponibles');
+      }
+    }
+
+    function cargarProductoEnFormulario(prod) {
+      if (!prod) return;
+      productoEditandoSku = prod.id;
+      const tituloForm = document.getElementById('titulo-form-producto');
+      if (tituloForm) tituloForm.textContent = 'Editar Producto (' + prod.id + ')';
+
+      document.getElementById('prod-sku').value = prod.id;
+      document.getElementById('prod-nombre').value = prod.nombre;
+      document.getElementById('prod-categoria').value = prod.categoria;
+      document.getElementById('prod-icono').value = prod.icono;
+      document.getElementById('prod-precio').value = prod.precio;
+      document.getElementById('prod-stock').value = prod.stock;
+      document.getElementById('prod-descripcion').value = prod.descripcion;
+    }
+
+    function limpiarFormProducto() {
+      productoEditandoSku = null;
+      const formProd = document.getElementById('form-producto-pc');
+      if (formProd) formProd.reset();
+      const tituloForm = document.getElementById('titulo-form-producto');
+      if (tituloForm) tituloForm.textContent = 'Crear Nuevo Producto';
+      const inputSku = document.getElementById('prod-sku');
+      if (inputSku) inputSku.value = generarSiguienteSku();
     }
 
     function renderizarCatalogo(filtro) {
@@ -708,14 +775,29 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
         );
       });
 
-      if (lista.length > 0) {
-        seleccionarDetalleCatalogo(lista[0]);
+      const actual =
+        lista.find(function (p) {
+          return p.id === productoSeleccionadoSku;
+        }) || lista[0] || null;
+
+      seleccionarDetalleCatalogo(actual);
+      actualizarMetricasCatalogo();
+
+      if (lista.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="6" style="text-align:center;padding:1.75rem;color:var(--text-secondary);">No se encontraron productos que coincidan con la búsqueda.</td></tr>';
+        return;
       }
 
       tbody.innerHTML = lista
         .map(function (p) {
+          const claseFila =
+            p.id === productoSeleccionadoSku ? 'fila-catalogo-seleccionada' : '';
+          const claseStock = p.stock <= 5 ? 'stock-bajo-texto' : '';
           return (
-            '<tr style="cursor:pointer;" data-ver-prod="' +
+            '<tr class="' +
+            claseFila +
+            '" style="cursor:pointer;" data-ver-prod="' +
             p.id +
             '">' +
             '<td class="celda-codigo">' +
@@ -727,11 +809,23 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
             '<td>' +
             p.categoria +
             '</td>' +
-            '<td>' +
+            '<td class="' +
+            claseStock +
+            '">' +
             p.stock +
             ' und.</td>' +
             '<td class="celda-codigo">' +
             formatoCOP(p.precio) +
+            '</td>' +
+            '<td>' +
+            '<div class="acciones-tabla-catalogo">' +
+            '<button type="button" class="btn-pos-secundario btn-pos-sm" data-editar-prod="' +
+            p.id +
+            '" title="Editar producto"><i class="material-icons" style="font-size:0.95rem;">edit</i></button>' +
+            '<button type="button" class="btn-pos-secundario btn-pos-sm" style="color:#ef4444;" data-borrar-prod="' +
+            p.id +
+            '" title="Eliminar producto"><i class="material-icons" style="font-size:0.95rem;">delete</i></button>' +
+            '</div>' +
             '</td>' +
             '</tr>'
           );
@@ -739,11 +833,58 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
         .join('');
 
       tbody.querySelectorAll('[data-ver-prod]').forEach(function (fila) {
-        fila.addEventListener('click', function () {
+        fila.addEventListener('click', function (e) {
+          if (e.target.closest('button')) return;
           const encontrado = productos.find(function (item) {
             return item.id === fila.dataset.verProd;
           });
-          if (encontrado) seleccionarDetalleCatalogo(encontrado);
+          if (encontrado) {
+            seleccionarDetalleCatalogo(encontrado);
+            tbody.querySelectorAll('tr').forEach(function (tr) {
+              tr.classList.remove('fila-catalogo-seleccionada');
+            });
+            fila.classList.add('fila-catalogo-seleccionada');
+          }
+        });
+      });
+
+      tbody.querySelectorAll('[data-editar-prod]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const encontrado = productos.find(function (item) {
+            return item.id === btn.dataset.editarProd;
+          });
+          if (encontrado) {
+            seleccionarDetalleCatalogo(encontrado);
+            cargarProductoEnFormulario(encontrado);
+          }
+        });
+      });
+
+      tbody.querySelectorAll('[data-borrar-prod]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const skuBorrar = btn.dataset.borrarProd;
+          const prodBorrar = productos.find(function (item) {
+            return item.id === skuBorrar;
+          });
+          if (!prodBorrar) return;
+
+          productos = productos.filter(function (item) {
+            return item.id !== skuBorrar;
+          });
+          carritoFactura = carritoFactura.filter(function (item) {
+            return item.id !== skuBorrar;
+          });
+
+          if (productoEditandoSku === skuBorrar) {
+            limpiarFormProducto();
+          }
+
+          renderizarCatalogo(inputBuscarCat ? inputBuscarCat.value : '');
+          renderizarProductosFacturacion(inputBuscarPos ? inputBuscarPos.value : '');
+          renderizarTicketFactura();
+          mostrarNotificacion('Producto "' + prodBorrar.nombre + '" eliminado', 'delete');
         });
       });
     }
@@ -755,7 +896,109 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
       });
     }
 
-    // --- MÓDULO CLIENTES Y PROVEEDORES (Wireframe img18 abajo) ---
+    const btnNuevoProducto = document.getElementById('btn-nuevo-producto');
+    if (btnNuevoProducto) {
+      btnNuevoProducto.addEventListener('click', function () {
+        limpiarFormProducto();
+        const inputNombre = document.getElementById('prod-nombre');
+        if (inputNombre) inputNombre.focus();
+      });
+    }
+
+    const btnEditarPreviewCat = document.getElementById('btn-editar-preview-cat');
+    if (btnEditarPreviewCat) {
+      btnEditarPreviewCat.addEventListener('click', function () {
+        const prod = productos.find(function (p) {
+          return p.id === productoSeleccionadoSku;
+        });
+        if (prod) cargarProductoEnFormulario(prod);
+      });
+    }
+
+    const btnDescartarProd = document.getElementById('btn-descartar-producto');
+    if (btnDescartarProd) {
+      btnDescartarProd.addEventListener('click', limpiarFormProducto);
+    }
+
+    const formProducto = document.getElementById('form-producto-pc');
+    if (formProducto) {
+      limpiarFormProducto();
+
+      formProducto.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const sku = document.getElementById('prod-sku').value.trim().toUpperCase();
+        const nombre = document.getElementById('prod-nombre').value.trim();
+        const categoria = document.getElementById('prod-categoria').value;
+        const icono = document.getElementById('prod-icono').value;
+        const precio = Number(document.getElementById('prod-precio').value);
+        const stock = parseInt(document.getElementById('prod-stock').value, 10);
+        const descripcion = document.getElementById('prod-descripcion').value.trim();
+
+        if (!sku || !nombre) {
+          mostrarNotificacion('Completa el código SKU y el nombre del producto', 'warning');
+          return;
+        }
+        if (isNaN(precio) || precio <= 0) {
+          mostrarNotificacion('Ingresa un precio unitario válido mayor a $ 0', 'warning');
+          return;
+        }
+        if (isNaN(stock) || stock < 0) {
+          mostrarNotificacion('El stock disponible debe ser 0 o mayor', 'warning');
+          return;
+        }
+
+        const skuDuplicado = productos.some(function (p) {
+          return p.id.toUpperCase() === sku && p.id !== productoEditandoSku;
+        });
+        if (skuDuplicado) {
+          mostrarNotificacion('Ya existe un producto registrado con el código ' + sku, 'warning');
+          return;
+        }
+
+        const datosProducto = {
+          id: sku,
+          nombre: nombre,
+          categoria: categoria,
+          icono: icono,
+          precio: precio,
+          stock: stock,
+          descripcion: descripcion || 'Componente electrónico disponible en inventario.'
+        };
+
+        if (productoEditandoSku !== null) {
+          const idx = productos.findIndex(function (p) {
+            return p.id === productoEditandoSku;
+          });
+          if (idx !== -1) {
+            productos[idx] = datosProducto;
+          }
+          const itemCarrito = carritoFactura.find(function (c) {
+            return c.id === productoEditandoSku;
+          });
+          if (itemCarrito) {
+            itemCarrito.id = datosProducto.id;
+            itemCarrito.nombre = datosProducto.nombre;
+            itemCarrito.precio = datosProducto.precio;
+            if (itemCarrito.cantidad > datosProducto.stock) {
+              itemCarrito.cantidad = Math.max(1, datosProducto.stock);
+            }
+          }
+          productoSeleccionadoSku = datosProducto.id;
+          mostrarNotificacion('Producto ' + datosProducto.id + ' actualizado', 'save');
+        } else {
+          productos.unshift(datosProducto);
+          productoSeleccionadoSku = datosProducto.id;
+          mostrarNotificacion('Producto ' + datosProducto.id + ' agregado al catálogo', 'add_circle');
+        }
+
+        limpiarFormProducto();
+        renderizarCatalogo(inputBuscarCat ? inputBuscarCat.value : '');
+        renderizarProductosFacturacion(inputBuscarPos ? inputBuscarPos.value : '');
+        renderizarTicketFactura();
+      });
+    }
+
+    // --- MÓDULO CLIENTES Y PROVEEDORES ---
     function renderizarDirectorio() {
       const cont = document.getElementById('lista-directorio-pc');
       if (!cont) return;
@@ -902,7 +1145,7 @@ document.querySelectorAll('.btn-visor, .boton-visor').forEach(function (boton) {
       });
     }
 
-    // --- MÓDULO OPCIONES Y CONFIGURACIÓN (Wireframe img26 arriba) ---
+    // --- MÓDULO OPCIONES Y CONFIGURACIÓN ---
     document.querySelectorAll('[data-opcion-panel]').forEach(function (card) {
       card.addEventListener('click', function () {
         const objetivo = card.dataset.opcionPanel;
