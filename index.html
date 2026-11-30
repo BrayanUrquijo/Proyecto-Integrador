@@ -204,9 +204,14 @@
 
     <div class="area-derecha-app">
       <header class="topbar-pc">
-        <div class="ruta-topbar">
-          <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
-          <span>ElPuntoTech / <strong id="ruta-actual-topbar">Inicio / Bienvenida del Sistema</strong></span>
+        <div class="topbar-izq">
+          <button type="button" class="boton-colapsar-menu" id="btn-toggle-sidebar" title="Colapsar menú lateral" aria-label="Colapsar menú lateral" aria-expanded="true">
+            <i class="material-icons" aria-hidden="true">menu_open</i>
+          </button>
+          <div class="ruta-topbar">
+            <i class="material-icons" style="font-size:1.1rem;color:var(--accent);" aria-hidden="true">desktop_windows</i>
+            <span>ElPuntoTech / <strong id="ruta-actual-topbar">Inicio / Bienvenida del Sistema</strong></span>
+          </div>
         </div>
         <div class="controles-topbar">
           <div class="chip-usuario-topbar">
@@ -352,6 +357,13 @@
                   <span>Descuento aplicado:</span>
                   <span class="celda-codigo" id="factura-descuento">- $ 0 (0%)</span>
                 </div>
+                <div class="fila-motivo-ticket oculto" id="fila-motivo-descuento">
+                  <span style="display:inline-flex;align-items:center;gap:0.3rem;">
+                    <i class="material-icons" style="font-size:0.95rem;color:var(--accent);" aria-hidden="true">sell</i>
+                    <span>Motivo:</span>
+                  </span>
+                  <strong id="factura-descuento-motivo" style="color:var(--text-primary);font-weight:600;text-align:right;">—</strong>
+                </div>
                 <div class="linea-total-grande">
                   <span>TOTAL</span>
                   <span id="factura-total">$ 0</span>
@@ -359,7 +371,7 @@
               </div>
 
               <div class="acciones-inferiores-factura">
-                <button type="button" class="btn-pos-secundario" id="btn-aplicar-descuento" title="Alternar descuento 0% / 10% / 15%">
+                <button type="button" class="btn-pos-secundario" id="btn-aplicar-descuento" title="Configurar descuento y motivo">
                   <i class="material-icons" style="font-size:1.05rem;">percent</i>
                   <span>Descuento</span>
                 </button>
@@ -730,6 +742,115 @@
           <strong>ElPuntoTech</strong> · Plataforma POS · "Control preciso y tecnología inteligente para tu punto de venta. "
         </div>
       </footer>
+    </div>
+
+    <!-- OVERLAY / MODAL DE DESCUENTO EN FACTURACIÓN -->
+    <div class="overlay-modal-pos oculto" id="modal-descuento-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-descuento">
+      <div class="tarjeta-modal-pos">
+        <div class="cabecera-modal-pos">
+          <div style="display:flex;align-items:center;gap:0.65rem;">
+            <div class="icono-item-pos" style="width:36px;height:36px;">
+              <i class="material-icons" aria-hidden="true">percent</i>
+            </div>
+            <div>
+              <h3 id="titulo-modal-descuento" style="margin:0;font-size:1.05rem;color:var(--text-primary);">Aplicar Descuento</h3>
+              <span style="font-size:0.78rem;color:var(--text-secondary);" id="subtitulo-modal-descuento">Comprobante FAC-2026-0101</span>
+            </div>
+          </div>
+          <button type="button" class="boton-tema" id="btn-cerrar-modal-descuento" title="Cerrar ventana" aria-label="Cerrar ventana" style="width:34px;height:34px;">
+            <i class="material-icons" style="font-size:1.15rem;" aria-hidden="true">close</i>
+          </button>
+        </div>
+
+        <form id="form-descuento-pos" class="cuerpo-modal-pos" novalidate>
+          <div class="alerta-login-error" id="alerta-descuento-error" role="alert" style="margin-bottom:0;"></div>
+
+          <div class="grupo-input-pos" style="margin-bottom:0;">
+            <label>
+              <i class="material-icons" aria-hidden="true">tune</i>
+              <span>Tipo de descuento</span>
+            </label>
+            <div class="tabs-tipo-descuento">
+              <button type="button" class="btn-pos-primario btn-pos-sm" data-tipo-desc="porcentaje" id="tab-desc-porcentaje">Porcentaje (%)</button>
+              <button type="button" class="btn-pos-secundario btn-pos-sm" data-tipo-desc="fijo" id="tab-desc-fijo">Valor fijo ($ COP)</button>
+            </div>
+          </div>
+
+          <div class="grupo-input-pos" id="bloque-presets-porcentaje" style="margin-bottom:0;">
+            <label>
+              <i class="material-icons" aria-hidden="true">bolt</i>
+              <span>Porcentajes rápidos</span>
+            </label>
+            <div class="chips-porcentaje-rapido">
+              <button type="button" class="btn-pos-secundario btn-pos-sm chip-pct-btn" data-preset-pct="5">5%</button>
+              <button type="button" class="btn-pos-secundario btn-pos-sm chip-pct-btn" data-preset-pct="10">10%</button>
+              <button type="button" class="btn-pos-secundario btn-pos-sm chip-pct-btn" data-preset-pct="15">15%</button>
+              <button type="button" class="btn-pos-secundario btn-pos-sm chip-pct-btn" data-preset-pct="20">20%</button>
+            </div>
+          </div>
+
+          <div class="grupo-input-pos" style="margin-bottom:0;">
+            <label for="input-valor-descuento">
+              <i class="material-icons" aria-hidden="true">calculate</i>
+              <span id="label-valor-descuento">Cuánto descuento (%) *</span>
+            </label>
+            <input type="number" id="input-valor-descuento" class="input-pos celda-codigo" min="0" max="100" step="1" placeholder="Ej. 10">
+          </div>
+
+          <div class="grupo-input-pos" style="margin-bottom:0;">
+            <label for="select-motivo-descuento">
+              <i class="material-icons" aria-hidden="true">assignment</i>
+              <span>Motivo del descuento *</span>
+            </label>
+            <select id="select-motivo-descuento" class="input-pos">
+              <option value="">Selecciona un motivo...</option>
+              <option value="Cliente frecuente / Fidelización">Cliente frecuente / Fidelización</option>
+              <option value="Compra por volumen / Mayorista">Compra por volumen / Mayorista</option>
+              <option value="Promoción vigente en tienda">Promoción vigente en tienda</option>
+              <option value="Convenio estudiantil / Académico">Convenio estudiantil / Académico</option>
+              <option value="Autorización de gerencia">Autorización de gerencia</option>
+              <option value="Otro">Otro motivo (especificar)</option>
+            </select>
+          </div>
+
+          <div class="grupo-input-pos" style="margin-bottom:0;">
+            <label for="input-motivo-detalle">
+              <i class="material-icons" aria-hidden="true">notes</i>
+              <span id="label-motivo-detalle">Detalle u observación (opcional)</span>
+            </label>
+            <input type="text" id="input-motivo-detalle" class="input-pos" placeholder="Ej. Autorizado por supervisor de turno...">
+          </div>
+
+          <div class="resumen-preview-descuento">
+            <div style="display:flex;justify-content:space-between;color:var(--text-secondary);">
+              <span>Subtotal de factura:</span>
+              <span class="celda-codigo" id="preview-desc-subtotal">$ 0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:var(--accent);font-weight:600;">
+              <span>Descuento calculado:</span>
+              <span class="celda-codigo" style="color:var(--accent);" id="preview-desc-monto">- $ 0 (0%)</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-top:1px dashed var(--border-subtle);padding-top:0.35rem;font-weight:700;color:var(--text-primary);">
+              <span>Total estimado:</span>
+              <span class="celda-codigo" id="preview-desc-total">$ 0</span>
+            </div>
+          </div>
+
+          <div class="pie-modal-pos" style="margin:0.25rem -1.4rem -1.35rem;">
+            <button type="button" class="btn-pos-secundario btn-pos-sm" id="btn-quitar-descuento" style="color:#ef4444;">
+              <i class="material-icons" style="font-size:1rem;" aria-hidden="true">delete_outline</i>
+              <span>Quitar</span>
+            </button>
+            <div style="display:flex;gap:0.5rem;">
+              <button type="button" class="btn-pos-secundario btn-pos-sm" id="btn-cancelar-descuento">Cancelar</button>
+              <button type="submit" class="btn-pos-primario btn-pos-sm">
+                <i class="material-icons" style="font-size:1rem;" aria-hidden="true">check</i>
+                <span>Aplicar descuento</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
 
   </div>
