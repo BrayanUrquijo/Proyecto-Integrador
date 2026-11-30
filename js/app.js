@@ -410,11 +410,23 @@
     }
 
     document.querySelectorAll('[data-nav-vista]').forEach(function (el) {
-      el.addEventListener('click', function () {
+      el.addEventListener('click', function (e) {
+        if (el.tagName === 'A') {
+          e.preventDefault();
+        }
         const destino = el.dataset.navVista;
         activarVistaWorkspace(destino);
-        window.location.hash = destino;
+        if (window.location.hash !== '#' + destino) {
+          window.location.hash = destino;
+        }
       });
+    });
+
+    window.addEventListener('hashchange', function () {
+      const vistaHash = (window.location.hash || '').replace('#', '');
+      if (TITULOS_VISTAS[vistaHash] && !appPC.classList.contains('oculto')) {
+        activarVistaWorkspace(vistaHash);
+      }
     });
 
     // --- Aplicar sesión activa ---
